@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDisplayName</key>
+  <string>OLYMPUS · 万神总殿</string>
+  <key>CFBundleExecutable</key>
+  <string>Olympus</string>
+  <key>CFBundleIconFile</key>
+  <string>AppIcon</string>
+  <key>CFBundleIdentifier</key>
+  <string>dev.olympus.pantheon</string>
+  <key>CFBundleName</key>
+  <string>OLYMPUS</string>
+  <key>CFBundlePackageType</key>
+  <string>APPL</string>
+  <key>CFBundleShortVersionString</key>
+  <string>2.0.0</string>
+  <key>LSMinimumSystemVersion</key>
+  <string>13.0</string>
+  <key>LSUIElement</key>
+  <true/>
+  <key>NSHighResolutionCapable</key>
+  <true/>
+  <key>NSAppTransportSecurity</key>
+  <dict>
+    <key>NSAllowsLocalNetworking</key>
+    <true/>
+  </dict>
+  <key>CFBundleURLTypes</key>
+  <array>
+    <dict>
+      <key>CFBundleURLName</key>
+      <string>dev.olympus.pantheon.protocol</string>
+      <key>CFBundleURLSchemes</key>
+      <array>
+        <string>olympus</string>
+      </array>
+    </dict>
+  </array>
+  <key>NSAppleEventsUsageDescription</key>
+  <string>OLYMPUS · 万神总殿（含 II · HERMES 跨界环境移居与 I · ZEUS 本机统帅）需要通过自动化控制 System Events、访达、终端及浏览器专舱。</string>
+  <key>NSDocumentsFolderUsageDescription</key>
+  <string>OLYMPUS · 万神总殿（含 III · MUSE 记忆典藏与 I · ZEUS 科研协作）需要访问“文稿”目录以同步本地科研项目与知识库。</string>
+  <key>NSDownloadsFolderUsageDescription</key>
+  <string>OLYMPUS · 万神总殿需要访问“下载”目录以读取科研论文代码库、数据集与本地归档资产。</string>
+  <key>NSDesktopFolderUsageDescription</key>
+  <string>OLYMPUS · 万神总殿（HESTIA 与 I · ZEUS）需要巡检“桌面”目录以协助归档文件并维持桌面零文件净空。</string>
+  <key>NSSystemAdministrationUsageDescription</key>
+  <string>OLYMPUS · 万神总殿（II · HERMES）需要管理员授权以原子切换系统时区与网络防泄漏配置。</string>
+</dict>
+</plist>

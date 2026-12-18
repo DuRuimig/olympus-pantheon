@@ -1,0 +1,18 @@
+{
+  "_comment": "Copy to data/hermes/presets.local.json (chmod 600, gitignored) to load your own residential proxy or subscription slots.",
+  "us": {
+    "configured": true,
+    "protocol": "sub",
+    "subUrl": "https://sub.example.com/api/v1/client/subscribe?token=REPLACE_WITH_YOUR_TOKEN",
+    "host": "us-west.example.com",
+    "port": "443",
+    "ispNote": "Example US West Residential ISP"
+  },
+  "tw": {
+    "configured": false,
+    "protocol": "socks5",
+    "host": "203.0.113.88",
+    "port": "1080",
+    "ispNote": "Example APAC Residential ISP"
+  }
+}

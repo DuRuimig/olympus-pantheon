@@ -1,0 +1,92 @@
+/* ==========================================================================
+   OLYMPUS SUITE — Canonical Dual-Realm Design Tokens (D-01 Day × N-03 Night)
+   Source Specification: ../OLYMPUS_DESIGN_BIBLE.md
+   Master Visuals:
+     - Day   (D-01): ./references/M03_master_day.png
+     - Night (N-03): ./references/M03_master_night.png
+   ========================================================================== */
+
+:root,
+:root[data-theme="day"] {
+  /* 1. Cool Parian Alabaster Surfaces (白昼冷白帕罗斯雪花玉层级) */
+  --oly-bg-canvas:        #EAEEF3;
+  --oly-bg-surface:       #F4F7FA;
+  --oly-bg-elevated:      #FAFBFD;
+  --oly-bg-recess:        #DFE5EC;
+  --oly-bg-overlay:       rgba(234, 238, 243, 0.92);
+
+  /* 2. Stone Hairlines & Pale Electrum Filigree (1px 石脉与浅琥珀银金刻线) */
+  --oly-border-stone:     rgba(122, 138, 154, 0.22);
+  --oly-border-strong:    rgba(96, 112, 128, 0.36);
+  --oly-electrum-base:    #9E9482;
+  --oly-electrum-bright:  #BFB5A2;
+  --oly-electrum-line:    rgba(158, 148, 130, 0.48);
+  --oly-electrum-soft:    rgba(158, 148, 130, 0.12);
+  --oly-beam-highlight:   #FFFFFF;
+
+  /* 3. Engraved Slate Inks (碑刻深石板字色) */
+  --oly-ink-primary:      #17212B;
+  --oly-ink-secondary:    #465464;
+  --oly-ink-muted:        #748394;
+  --oly-ink-on-accent:    #F7F9FB;
+
+  /* 4. Desaturated Classical Status Colors (古典克制语义色) */
+  --oly-status-ok:        #2D6A5B;
+  --oly-status-ok-bg:     rgba(45, 106, 91, 0.10);
+  --oly-status-warn:      #8F6B32;
+  --oly-status-warn-bg:   rgba(143, 107, 50, 0.11);
+  --oly-status-danger:    #9E3B3B;
+  --oly-status-danger-bg: rgba(158, 59, 59, 0.10);
+  --oly-status-info:      #355C7D;
+  --oly-status-info-bg:   rgba(53, 92, 125, 0.10);
+
+  /* 5. Typography & Geometry (四阶古典排版与精密石材切角) */
+  --oly-font-display:     "Palatino", "Baskerville", "Times New Roman", serif;
+  --oly-font-heading-zh:  "Songti SC", "STSong", "Noto Serif CJK SC", serif;
+  --oly-font-sans:        "PingFang SC", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  --oly-font-mono:        "SF Mono", "Menlo", ui-monospace, monospace;
+
+  --oly-radius-sm:        4px;
+  --oly-radius-md:        6px;
+  --oly-radius-lg:        8px;
+  --oly-transition-theme: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  --oly-shadow-card:      0 1px 2px rgba(23, 33, 43, 0.05), 0 6px 18px rgba(23, 33, 43, 0.04);
+  --oly-inset-recess:     inset 0 1px 2px rgba(23, 33, 43, 0.07);
+}
+
+:root[data-theme="night"] {
+  /* 1. Low-Sat Starlight Basalt Surfaces (低饱和深星夜玄武岩层级) */
+  --oly-bg-canvas:        #11171E;
+  --oly-bg-surface:       #171F28;
+  --oly-bg-elevated:      #1F2A35;
+  --oly-bg-recess:        #0B1016;
+  --oly-bg-overlay:       rgba(17, 23, 30, 0.92);
+
+  /* 2. Starlight Stone & Champagne-Silver Filigree (星光石脉与香槟银金细丝) */
+  --oly-border-stone:     rgba(175, 189, 198, 0.13);
+  --oly-border-strong:    rgba(175, 189, 198, 0.24);
+  --oly-electrum-base:    #B5AFA2;
+  --oly-electrum-bright:  #D4CEC0;
+  --oly-electrum-line:    rgba(181, 175, 162, 0.38);
+  --oly-electrum-soft:    rgba(181, 175, 162, 0.10);
+  --oly-beam-highlight:   #D8E4EC;
+
+  /* 3. Starlight Engraved Inks (星光银白字色) */
+  --oly-ink-primary:      #E7EDF2;
+  --oly-ink-secondary:    #9BA9B7;
+  --oly-ink-muted:        #647382;
+  --oly-ink-on-accent:    #11171E;
+
+  /* 4. Starlight Classical Status Colors */
+  --oly-status-ok:        #63B39F;
+  --oly-status-ok-bg:     rgba(99, 179, 159, 0.13);
+  --oly-status-warn:      #D1A762;
+  --oly-status-warn-bg:   rgba(209, 167, 98, 0.13);
+  --oly-status-danger:    #D46A6A;
+  --oly-status-danger-bg: rgba(212, 106, 106, 0.14);
+  --oly-status-info:      #7BA7CC;
+  --oly-status-info-bg:   rgba(123, 167, 204, 0.13);
+
+  --oly-shadow-card:      0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 24px rgba(0, 0, 0, 0.28);
+  --oly-inset-recess:     inset 0 1px 2px rgba(0, 0, 0, 0.45);
+}

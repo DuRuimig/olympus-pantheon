@@ -1,0 +1,1330 @@
+/* ==========================================================================
+   III · MUSE — V6 缪斯记忆内殿 (Museum Quiet Luxury · D-01 Paros Day × N-03 Basalt Night)
+   Zero backdrop-filter blur, zero feTurbulence, 100% crisp Retina desktop craft.
+   Unified Calligraphic Script ("MuseCalligraphy": Snell Roundhand × 行楷 STXingkaiSC-Light)
+   ========================================================================== */
+
+@font-face {
+  font-family: "MuseCalligraphy";
+  src:
+    local("SnellRoundhand"),
+    local("Snell Roundhand"),
+    url("/assets/muse/fonts/snell.ttc");
+  font-weight: 300 600;
+  font-style: normal;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MuseCalligraphy";
+  src:
+    local("SnellRoundhand"),
+    local("Snell Roundhand"),
+    url("/assets/muse/fonts/snell.ttc");
+  font-weight: 300 600;
+  font-style: italic;
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MuseCalligraphy";
+  src:
+    local("STXingkaiSC-Light"),
+    local("Xingkai SC Light"),
+    local("Xingkai SC"),
+    url("/assets/muse/fonts/xingkai.ttc");
+  font-weight: 300 600;
+  font-style: normal;
+  unicode-range: U+0100-10FFFF;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MuseCalligraphy";
+  src:
+    local("STXingkaiSC-Light"),
+    local("Xingkai SC Light"),
+    local("Xingkai SC"),
+    url("/assets/muse/fonts/xingkai.ttc");
+  font-weight: 300 600;
+  font-style: italic;
+  unicode-range: U+0100-10FFFF;
+  font-display: swap;
+}
+
+.sanctum-default-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sanctum-default-shell[hidden],
+.sanctum-custom-mount[hidden],
+.muse-v6-root [hidden] {
+  display: none !important;
+}
+
+.sanctum-custom-mount {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Full-bleed takeover ONLY while III · MUSE is mounted (cleanly restored on unmount) */
+#sanctum-stage.sanctum-stage--muse > .sanctum-architrave {
+  display: none;
+}
+
+#sanctum-stage.sanctum-stage--muse > #sanctum-main {
+  padding: 0;
+  max-width: none;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  gap: 0;
+}
+
+/* Theme Tokens Scoped to MUSE V6 */
+.muse-v6-root {
+  --muse-script-font: "MuseCalligraphy", "Snell Roundhand", "STXingkaiSC-Light", "Xingkai SC", "Apple Chancery", "Kaiti SC", cursive;
+  --muse-arch-bg: #e7ecf1;
+  --muse-arch-border: #bfc8d2;
+  --muse-seam: #b8c2cc;
+  --muse-paper-bg: #fbf9f4;
+  --muse-paper-border: rgba(176, 171, 159, 0.34);
+  --muse-paper-shadow: 0 16px 38px rgba(24, 34, 46, 0.12), 0 2px 6px rgba(24, 34, 46, 0.06);
+  --muse-folio-cover: #9aaab9;
+  --muse-folio-leaves: #e7e3d9;
+  --muse-ribbon: #d7ceba;
+  --muse-ink-title: #2f3742;
+  --muse-ink-main: #3a434e;
+  --muse-ink-sub: #5c6672;
+  --muse-ink-faint: #848e9a;
+  --muse-rule-line: rgba(120, 128, 138, 0.24);
+  --muse-accent: #8e8168;
+  --muse-accent-soft: rgba(158, 148, 130, 0.14);
+  --muse-search-bg: rgba(255, 255, 255, 0.36);
+  --muse-search-border: rgba(116, 128, 140, 0.46);
+  --muse-popover-bg: #f6f8fa;
+
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  min-height: 680px;
+  background-color: var(--oly-bg-canvas);
+  color: var(--muse-ink-main);
+  user-select: none;
+}
+
+:root[data-theme="night"] .muse-v6-root {
+  --muse-arch-bg: #141c24;
+  --muse-arch-border: #2a3643;
+  --muse-seam: #2b3744;
+  --muse-paper-bg: #1a222c;
+  --muse-paper-border: rgba(186, 204, 220, 0.12);
+  --muse-paper-shadow: 0 20px 48px rgba(0, 0, 0, 0.54), 0 2px 8px rgba(0, 0, 0, 0.34);
+  --muse-folio-cover: #2a3847;
+  --muse-folio-leaves: #334150;
+  --muse-ribbon: #9aa5b2;
+  --muse-ink-title: #e6eef5;
+  --muse-ink-main: #dbe4ed;
+  --muse-ink-sub: #a7b4c2;
+  --muse-ink-faint: #7b8896;
+  --muse-rule-line: rgba(165, 182, 198, 0.18);
+  --muse-accent: #c7bfb0;
+  --muse-accent-soft: rgba(199, 191, 176, 0.14);
+  --muse-search-bg: rgba(10, 15, 21, 0.42);
+  --muse-search-border: rgba(142, 158, 175, 0.32);
+  --muse-popover-bg: #18212b;
+}
+
+/* ==========================================================================
+   1. V6 Seamless Stone Architrave Top Bar (58px)
+   ========================================================================== */
+.muse-v6-architrave {
+  position: relative;
+  z-index: 30;
+  height: 58px;
+  min-height: 58px;
+  padding: 0 22px 0 calc(var(--oly-safe-traffic-pad, 84px) + 8px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: var(--muse-arch-bg);
+  border-bottom: 1px solid var(--muse-arch-border);
+}
+
+.muse-arch-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.muse-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  border: none;
+  background: transparent;
+  color: var(--muse-ink-title);
+  font-family: "Palatino", "Baskerville", "Times New Roman", serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  opacity: 0.88;
+  transition: opacity 160ms ease, color 160ms ease;
+}
+
+.muse-back-link:hover {
+  opacity: 1;
+  color: var(--muse-accent);
+}
+
+.muse-brand-divider {
+  width: 1px;
+  height: 22px;
+  background-color: var(--muse-rule-line);
+}
+
+.muse-brand-title {
+  margin: 0;
+  padding: 3px 8px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  font-family: "Palatino", "Baskerville", "Times New Roman", serif;
+  font-size: 21px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--muse-ink-title);
+  cursor: default;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+
+.muse-brand-title.is-drilldown {
+  cursor: pointer;
+}
+
+.muse-brand-title.is-drilldown:hover {
+  color: var(--muse-accent);
+  background-color: var(--muse-accent-soft);
+}
+
+/* Center Four Wings Navigation */
+.muse-wings-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 22px;
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.muse-wings-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.muse-wing-tab {
+  position: relative;
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 2px;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: "Palatino", "Baskerville", "Times New Roman", serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muse-ink-sub);
+  cursor: pointer;
+  transition: color 160ms ease;
+  white-space: nowrap;
+}
+
+.muse-wing-tab:hover {
+  color: var(--muse-ink-title);
+}
+
+.muse-wing-tab.is-active {
+  color: var(--muse-ink-title);
+}
+
+.muse-wing-tab.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1.5px;
+  background-color: var(--muse-accent);
+}
+
+.muse-wing-lock {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.78;
+}
+
+/* Right Search & Minimal Switch Cluster (Zero big gold blocks!) */
+.muse-arch-tools {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.muse-search-wrap {
+  position: relative;
+  width: 256px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--muse-search-border);
+  border-radius: 2px;
+  background-color: var(--muse-search-bg);
+  transition: border-color 160ms ease;
+}
+
+.muse-search-wrap:focus-within {
+  border-color: var(--muse-accent);
+}
+
+.muse-search-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 6px 0 11px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--muse-ink-title);
+  font-family: "Baskerville", "Palatino", "PingFang SC", serif;
+  font-size: 13.5px;
+}
+
+.muse-search-input::placeholder {
+  color: var(--muse-ink-faint);
+}
+
+.muse-search-clear {
+  border: none;
+  background: transparent;
+  color: var(--muse-ink-faint);
+  font-size: 13px;
+  padding: 0 4px;
+  cursor: pointer;
+}
+
+.muse-blind-draw-btn {
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: var(--muse-ink-sub);
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 160ms ease, transform 220ms ease;
+}
+
+.muse-blind-draw-btn:hover {
+  color: var(--muse-accent);
+  transform: rotate(18deg) scale(1.1);
+}
+
+.muse-icon-btn {
+  height: 32px;
+  padding: 0 9px;
+  border: 1px solid var(--muse-search-border);
+  border-radius: 2px;
+  background-color: var(--muse-search-bg);
+  color: var(--muse-ink-sub);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-family: "PingFang SC", -apple-system, sans-serif;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.muse-icon-btn:hover,
+.muse-icon-btn.is-active {
+  border-color: var(--muse-accent);
+  color: var(--muse-ink-title);
+}
+
+.muse-guard-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--oly-status-ok);
+}
+
+/* Search Quick-Jump Dropdown */
+.muse-search-dropdown {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  width: 330px;
+  max-height: 290px;
+  overflow-y: auto;
+  background-color: var(--muse-popover-bg);
+  border: 1px solid var(--muse-arch-border);
+  border-radius: 3px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+  z-index: 60;
+  padding: 4px;
+}
+
+.muse-search-hit {
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 2px;
+  background: transparent;
+  color: var(--muse-ink-main);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.muse-search-hit:hover,
+.muse-search-hit.is-selected {
+  background-color: var(--muse-accent-soft);
+}
+
+.muse-search-hit-summary {
+  font-family: "PingFang SC", "Songti SC", -apple-system, sans-serif;
+  font-size: 12.6px;
+  line-height: 1.44;
+  color: var(--muse-ink-title);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.muse-search-hit-meta {
+  font-family: "Palatino", "Baskerville", serif;
+  font-size: 11px;
+  color: var(--muse-ink-sub);
+}
+
+/* Discreet Guard & Hestia Popover */
+.muse-guard-popover {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  width: 316px;
+  padding: 13px 15px;
+  background-color: var(--muse-popover-bg);
+  border: 1px solid var(--muse-arch-border);
+  border-radius: 4px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.25);
+  z-index: 65;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.muse-pop-title {
+  font-family: "Songti SC", "STSong", serif;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--muse-ink-title);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.muse-pop-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "PingFang SC", -apple-system, sans-serif;
+  font-size: 12px;
+  color: var(--muse-ink-main);
+}
+
+.muse-pop-badge {
+  font-family: "SF Mono", "Menlo", monospace;
+  font-size: 11px;
+  color: var(--oly-status-ok);
+}
+
+/* ==========================================================================
+   1B. Level 1 Merged Grand Hall Stage (4 Crystal Capsule Pillars + 4 Arched Bookcases)
+   ========================================================================== */
+@keyframes museStagePushIn {
+  from {
+    opacity: 0;
+    transform: scale(1.016);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.muse-hall-stage {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--oly-bg-recess);
+}
+
+.muse-hall-stage.is-entering,
+.muse-v6-stage.is-entering {
+  animation: museStagePushIn 250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.muse-hall-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.muse-hall-plinth-whisper {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  padding: 3px 14px;
+  background: transparent;
+  border: none;
+  font-family: var(--muse-script-font);
+  font-size: 14.5px;
+  letter-spacing: 0.06em;
+  color: rgba(44, 54, 66, 0.72);
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.85);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+:root[data-theme="night"] .muse-hall-plinth-whisper {
+  color: rgba(212, 224, 238, 0.72);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.88);
+}
+
+/* ==========================================================================
+   2. Level 2 Main 50/50 Architectural Split Stage
+   ========================================================================== */
+.muse-v6-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 50% 50%;
+  overflow: hidden;
+}
+
+.muse-v6-left {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--muse-seam);
+  overflow: hidden;
+  background-color: var(--oly-bg-recess);
+}
+
+.muse-physical-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.muse-hover-slip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  pointer-events: none;
+  max-width: 296px;
+  padding: 7px 11px;
+  border-radius: 3px;
+  background-color: var(--muse-popover-bg);
+  border: 1px solid var(--muse-arch-border);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  will-change: transform;
+}
+
+.muse-hover-kicker {
+  font-family: var(--muse-script-font);
+  font-size: 14px;
+  color: var(--muse-ink-sub);
+}
+
+.muse-hover-summary {
+  margin-top: 2px;
+  font-family: var(--muse-script-font);
+  font-size: 15.6px;
+  font-weight: 400;
+  line-height: 1.48;
+  color: var(--muse-ink-main);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.muse-left-caption {
+  position: absolute;
+  left: 18px;
+  bottom: 12px;
+  padding: 3px 9px;
+  border-radius: 2px;
+  background-color: rgba(246, 248, 250, 0.76);
+  border: 1px solid rgba(160, 170, 180, 0.34);
+  font-family: "Palatino", "Baskerville", "PingFang SC", serif;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: var(--muse-ink-sub);
+  pointer-events: none;
+}
+
+:root[data-theme="night"] .muse-left-caption {
+  background-color: rgba(18, 25, 33, 0.78);
+  border-color: rgba(130, 148, 165, 0.24);
+}
+
+/* ==========================================================================
+   3. Right Veined Marble Desk Surface
+   ========================================================================== */
+.muse-v6-right {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 28px;
+  background-image: url("/assets/muse/marble_desk_day.webp");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+:root[data-theme="night"] .muse-v6-right {
+  background-image: url("/assets/muse/marble_desk_night.webp");
+}
+
+/* ==========================================================================
+   4A. View 1 Right Side — 平整无折痕纯棉素笺 (Single-Column Pure Summary Sheet)
+   ========================================================================== */
+.muse-cotton-sheet {
+  position: relative;
+  box-sizing: border-box;
+  width: min(522px, 91%);
+  height: min(640px, 93%);
+  padding: 30px 38px 20px;
+  background-color: var(--muse-paper-bg);
+  border: 1px solid var(--muse-paper-border);
+  border-radius: 2px;
+  box-shadow: var(--muse-paper-shadow);
+  display: flex;
+  flex-direction: column;
+  user-select: text;
+}
+
+.muse-sheet-inner {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.muse-corner-capsule {
+  position: absolute;
+  top: -26px;
+  right: -22px;
+  width: 156px;
+  height: 112px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Classical Calligraphic Eyebrow — ALL Letter & Folio Text Unified in --muse-script-font! */
+.muse-cotton-sheet,
+.muse-open-folio {
+  font-family: var(--muse-script-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.muse-eyebrow-script {
+  font-family: var(--muse-script-font);
+  font-size: 17.5px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--muse-ink-sub);
+  padding: 0 104px 10px 0;
+  border-bottom: 1px solid var(--muse-rule-line);
+  flex-shrink: 0;
+}
+
+.muse-formula-ribbon {
+  flex-shrink: 0;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 4px 0 8px;
+  font-family: var(--muse-script-font);
+  font-size: 17.5px;
+  line-height: 1.5;
+  letter-spacing: 0.03em;
+  color: var(--muse-ink-title);
+  border-bottom: 1px solid var(--muse-rule-line);
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* Full-Width Single-Column Distilled Summary Body (100% Flowing Calligraphic Script!) */
+.muse-sheet-body {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0 4px 6px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.muse-summary-para {
+  flex-shrink: 0;
+  margin: 0;
+  font-family: var(--muse-script-font);
+  font-size: 17.6px;
+  line-height: 1.70;
+  letter-spacing: 0.02em;
+  color: var(--muse-ink-main);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.muse-sheet-takeaways {
+  flex-shrink: 0;
+  margin-top: 2px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--muse-rule-line);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.muse-takeaway-line {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--muse-script-font);
+  font-size: 16.4px;
+  line-height: 1.62;
+  color: var(--muse-ink-sub);
+  overflow-wrap: anywhere;
+}
+
+.muse-takeaway-num {
+  flex-shrink: 0;
+  font-family: var(--muse-script-font);
+  color: var(--muse-accent);
+}
+
+/* Compact Non-Overflowing Short-Basename File Pills (Also in Calligraphic Script!) */
+.muse-truth-chips-row {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+  max-width: 100%;
+}
+
+.muse-truth-pill {
+  flex-shrink: 0;
+  box-sizing: border-box;
+  max-width: 100%;
+  padding: 2px 9px;
+  border-radius: 2px;
+  border: 1px solid var(--muse-rule-line);
+  background-color: var(--muse-accent-soft);
+  font-family: var(--muse-script-font);
+  font-size: 14.5px;
+  line-height: 1.38;
+  color: var(--muse-ink-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Full-Width Horizontal Bottom Marginalia Section (100% Calligraphic Script!) */
+.muse-sheet-marginalia {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--muse-rule-line);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.muse-marginalia-head {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--muse-script-font);
+  font-size: 15.8px;
+  color: var(--muse-ink-sub);
+}
+
+.muse-marginalia-head .muse-micro-seal {
+  height: 23px;
+  padding: 0 10px;
+  font-size: 14.2px;
+}
+
+.muse-marginalia-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  min-height: 46px;
+  resize: none;
+  border: none;
+  outline: none;
+  padding: 2px 0;
+  background: transparent;
+  font-family: var(--muse-script-font);
+  font-size: 16.5px;
+  line-height: 1.56;
+  color: var(--muse-ink-main);
+}
+
+.muse-marginalia-input::placeholder {
+  color: var(--muse-ink-faint);
+  font-family: var(--muse-script-font);
+}
+
+/* Sheet Footer: Subtle Micro-Seals + Wax Seal & Calligraphic Resume */
+.muse-sheet-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--muse-rule-line);
+}
+
+.muse-micro-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.muse-micro-seal {
+  flex-shrink: 0;
+  white-space: nowrap;
+  height: 25px;
+  padding: 0 9px;
+  border: 1px solid var(--muse-rule-line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--muse-ink-sub);
+  font-family: "PingFang SC", -apple-system, sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.muse-micro-seal:hover,
+.muse-micro-seal.is-starred {
+  border-color: var(--muse-accent);
+  color: var(--muse-ink-title);
+  background-color: var(--muse-accent-soft);
+}
+
+.muse-wax-resume-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 2px 6px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--muse-ink-title);
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.muse-wax-resume-btn:hover {
+  transform: translateY(-1px);
+}
+
+.muse-wax-medallion {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #e8dfc9, #c2b497 64%, #95876b 100%);
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.65),
+    inset 0 -1px 2px rgba(72, 62, 44, 0.45),
+    0 3px 7px rgba(32, 28, 20, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #6f6249;
+}
+
+:root[data-theme="night"] .muse-wax-medallion {
+  background: radial-gradient(circle at 35% 32%, #d5d9de, #9fa7b0 64%, #6c747e 100%);
+  color: #38404a;
+}
+
+.muse-cotton-sheet .muse-micro-seal,
+.muse-open-folio .muse-micro-seal {
+  font-family: var(--muse-script-font);
+  font-size: 14.8px;
+}
+
+.muse-resume-script {
+  font-family: var(--muse-script-font);
+  font-size: 18.5px;
+  color: var(--muse-accent);
+}
+
+/* ==========================================================================
+   4B. View 2 Right Side — 大开本超薄双开手稿集 (Ultra-Thin Open Double-Page Folio)
+   Strictly 2px cover rim + 3px paper leaf edge (zero chunky brick!)
+   ========================================================================== */
+.muse-open-folio {
+  position: relative;
+  width: min(628px, 94%);
+  height: min(478px, 80%);
+  padding: 2px;
+  background-color: var(--muse-folio-cover);
+  border-radius: 3px;
+  box-shadow: var(--muse-paper-shadow);
+  display: flex;
+  user-select: text;
+}
+
+.muse-folio-pages {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background-color: var(--muse-paper-bg);
+  /* Ultra-thin 3px fine paper leaves edge */
+  border-left: 3px solid var(--muse-folio-leaves);
+  border-right: 3px solid var(--muse-folio-leaves);
+  border-bottom: 2px solid var(--muse-folio-leaves);
+  border-radius: 1.5px;
+  overflow: visible;
+}
+
+/* Subtle curved center spine shadow + 1.5px ultra-fine champagne silk bookmark thread */
+.muse-folio-gutter {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 28px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(30, 38, 48, 0.055) 38%,
+    rgba(20, 26, 34, 0.14) 50%,
+    rgba(30, 38, 48, 0.055) 62%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  pointer-events: none;
+  z-index: 4;
+}
+
+:root[data-theme="night"] .muse-folio-gutter {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.22) 38%,
+    rgba(0, 0, 0, 0.48) 50%,
+    rgba(0, 0, 0, 0.22) 62%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.muse-silk-bookmark {
+  position: absolute;
+  top: -1px;
+  bottom: -24px;
+  left: 50%;
+  width: 1.5px;
+  transform: translateX(-0.75px);
+  background-color: var(--muse-ribbon);
+  box-shadow: 0.5px 1px 2px rgba(0, 0, 0, 0.22);
+  pointer-events: none;
+  z-index: 6;
+}
+
+.muse-folio-page {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  padding: 26px 25px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.muse-folio-page--left {
+  padding-right: 23px;
+}
+
+.muse-folio-page--right {
+  padding-left: 23px;
+}
+
+.muse-folio-eyebrow {
+  text-align: center;
+  font-family: var(--muse-script-font);
+  font-size: 17px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--muse-rule-line);
+  color: var(--muse-ink-sub);
+  flex-shrink: 0;
+}
+
+.muse-folio-summary-scroll,
+.muse-folio-takeaways-scroll {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.muse-folio-para {
+  flex-shrink: 0;
+  margin: 0;
+  font-family: var(--muse-script-font);
+  font-size: 16.8px;
+  line-height: 1.68;
+  color: var(--muse-ink-main);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.muse-folio-point {
+  flex-shrink: 0;
+  margin: 0;
+  font-family: var(--muse-script-font);
+  font-size: 16.2px;
+  line-height: 1.64;
+  color: var(--muse-ink-main);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.muse-folio-point-num {
+  font-family: var(--muse-script-font);
+  color: var(--muse-accent);
+  margin-right: 5px;
+}
+
+.muse-folio-marginalia {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--muse-rule-line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.muse-folio-marginalia textarea {
+  box-sizing: border-box;
+  width: 100%;
+  height: 46px;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--muse-script-font);
+  font-size: 16px;
+  line-height: 1.54;
+  color: var(--muse-ink-main);
+}
+
+.muse-folio-marginalia textarea::placeholder {
+  color: var(--muse-ink-faint);
+  font-family: var(--muse-script-font);
+}
+
+.muse-folio-footer {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--muse-rule-line);
+}
+
+.muse-folio-footer .muse-micro-actions {
+  gap: 5px;
+}
+
+.muse-folio-footer .muse-micro-seal {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 13.8px;
+}
+
+.muse-folio-resume-pill {
+  flex-shrink: 0;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 25px;
+  padding: 0 11px;
+  border-radius: 13px;
+  border: 1px solid var(--muse-accent);
+  background: transparent;
+  color: var(--muse-ink-title);
+  font-family: var(--muse-script-font);
+  font-size: 15.2px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+
+.muse-folio-resume-pill:hover {
+  background-color: var(--muse-accent-soft);
+}
+
+/* ==========================================================================
+   5. Handwritten New Note Compose Sheet & Locked Sanctuary Notice & Toast
+   ========================================================================== */
+.muse-compose-form {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  flex: 1;
+  min-height: 0;
+}
+
+.muse-compose-title-input {
+  width: 100%;
+  padding: 6px 0;
+  border: none;
+  border-bottom: 1px solid var(--muse-rule-line);
+  outline: none;
+  background: transparent;
+  font-family: "Songti SC", "STSong", "Baskerville", serif;
+  font-size: 19px;
+  color: var(--muse-ink-title);
+}
+
+.muse-compose-body-input {
+  flex: 1;
+  width: 100%;
+  resize: none;
+  border: 1px solid var(--muse-rule-line);
+  border-radius: 2px;
+  padding: 10px 12px;
+  outline: none;
+  background: transparent;
+  font-family: var(--muse-script-font);
+  font-size: 17px;
+  line-height: 1.66;
+  color: var(--muse-ink-main);
+}
+
+.muse-compose-select {
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid var(--muse-rule-line);
+  border-radius: 2px;
+  background-color: var(--muse-paper-bg);
+  color: var(--muse-ink-title);
+  font-family: var(--muse-script-font);
+  font-size: 15px;
+}
+
+.muse-toast-banner {
+  position: fixed;
+  bottom: 18px;
+  right: 26px;
+  z-index: 95;
+  padding: 7px 14px;
+  border-radius: 3px;
+  background-color: var(--muse-popover-bg);
+  border: 1px solid var(--muse-accent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  font-family: "PingFang SC", -apple-system, sans-serif;
+  font-size: 12.5px;
+  color: var(--muse-ink-title);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.muse-toast-banner.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   6. Responsive Desktop Clearance Breakpoints (1376px -> 1120px -> 980px)
+   ========================================================================== */
+@media (max-width: 1260px) {
+  .muse-v6-architrave {
+    padding-right: 18px;
+    gap: 10px;
+  }
+
+  .muse-arch-brand {
+    gap: 10px;
+  }
+
+  .muse-brand-title {
+    font-size: 18.5px;
+  }
+
+  .muse-wings-nav {
+    gap: 12px;
+  }
+
+  .muse-wing-tab {
+    font-size: 12.5px;
+    letter-spacing: 0.10em;
+  }
+
+  .muse-search-wrap {
+    width: 172px;
+  }
+
+  .muse-search-dropdown {
+    left: auto;
+    right: 0;
+    width: min(330px, calc(100vw - 28px));
+  }
+}
+
+@media (max-width: 1060px) {
+  .muse-v6-architrave {
+    padding: 0 14px 0 calc(var(--oly-safe-traffic-pad, 84px) + 4px);
+    gap: 8px;
+  }
+
+  .muse-arch-brand {
+    gap: 8px;
+  }
+
+  .muse-back-link {
+    padding: 4px 4px;
+    gap: 4px;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+  }
+
+  .muse-brand-title {
+    padding: 3px 5px;
+    font-size: 16.8px;
+    letter-spacing: 0.04em;
+  }
+
+  .muse-wings-nav {
+    gap: 8px;
+  }
+
+  .muse-wing-tab {
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    gap: 3px;
+  }
+
+  .muse-arch-tools {
+    gap: 6px;
+  }
+
+  .muse-search-wrap {
+    width: 136px;
+  }
+
+  .muse-search-input {
+    padding: 0 4px 0 8px;
+    font-size: 12.5px;
+  }
+
+  .muse-icon-btn {
+    padding: 0 7px;
+  }
+
+  #muse-view-toggle-btn {
+    padding: 0 6px;
+    gap: 4px;
+    font-size: 11px;
+  }
+
+  .muse-v6-right {
+    padding: 16px 18px;
+  }
+
+  .muse-cotton-sheet {
+    padding: 24px 24px 16px;
+  }
+
+  .muse-folio-page {
+    padding: 20px 16px 14px;
+  }
+}

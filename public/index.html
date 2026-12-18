@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="day">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OLYMPUS · 万神总殿</title>
+  <link rel="stylesheet" href="/design-system/olympus-tokens.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/sanctums/muse.css" />
+  <link rel="stylesheet" href="/sanctums/hermes.css" />
+  <link rel="stylesheet" href="/sanctums/zeus.css" />
+</head>
+<body>
+  <!-- =====================================================================
+       STAGE 1 · 门外：OLYMPUS 360° 全连续一体式万神圆厅（零悬浮线框 · 纯三维射线拾取）
+       ===================================================================== -->
+  <section id="rotunda-stage" class="stage stage--active" aria-label="OLYMPUS 万神圆厅总门廊">
+    <div class="native-drag-strip native-drag-strip--left" data-window-drag="true"></div>
+    <div class="native-drag-strip native-drag-strip--right" data-window-drag="true"></div>
+    <div id="rotunda-theme-seal" hidden></div>
+
+    <!-- 360° 连续一体式柱面神殿 WebGL2 画布 -->
+    <canvas id="rotunda-gl-canvas" class="rotunda-gl-canvas"></canvas>
+
+    <!-- 1376:768 严格几何对齐的前景拉丝金属星盘层（零 DOM 节点高频重排） -->
+    <div id="rotunda-hud-viewport" class="rotunda-viewport">
+      <div id="rotunda-hud-frame" class="rotunda-hud-frame">
+        <div id="astrolabe-assembly" class="astrolabe-assembly">
+          <img class="astrolabe-ring-img astrolabe-ring-img--day" src="/assets/rotunda/astrolabe_ring_day.webp" alt="" draggable="false" />
+          <img class="astrolabe-ring-img astrolabe-ring-img--night" src="/assets/rotunda/astrolabe_ring_night.webp" alt="" draggable="false" />
+          <canvas id="astrolabe-canvas" class="astrolabe-canvas" width="2752" height="336"></canvas>
+        </div>
+
+        <div id="sealed-whisper" class="sealed-whisper" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STAGE 2 · 门内：各神专属正交 2D 内殿标准壳
+       ===================================================================== -->
+  <section id="sanctum-stage" class="stage" aria-label="主神专属执政内殿" hidden>
+    <header class="sanctum-architrave" data-window-drag="true">
+      <div class="architrave-left">
+        <button id="btn-back-rotunda" class="architrave-back-btn" type="button" title="退回万神圆厅 [Esc / ⌘[]">
+          <span class="back-arrow">←</span>
+          <span class="back-roman">OLYMPUS</span>
+          <span class="back-sep">·</span>
+          <span class="back-zh">万神圆厅</span>
+        </button>
+      </div>
+
+      <div class="architrave-center">
+        <span id="sanctum-header-crest" class="architrave-crest" aria-hidden="true"></span>
+        <h1 id="sanctum-header-title" class="architrave-title">I · ZEUS — 宙斯雷霆统帅内殿</h1>
+      </div>
+
+      <div class="architrave-right">
+        <div id="hestia-lamp" class="hestia-lamp" title="Hestia 幕后守火巡检内存预算">
+          <span class="hestia-dot"></span>
+          <span id="hestia-lamp-text" class="hestia-text">HESTIA · -- MB</span>
+        </div>
+
+        <button id="sanctum-theme-btn" class="architrave-theme-btn" type="button" title="瞬切白昼 (D-01) / 星夜 (N-03) [⌘D]">
+          <span id="sanctum-theme-glyph" class="theme-glyph" aria-hidden="true"></span>
+          <span id="sanctum-theme-label">白昼 D-01</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="sanctum-main" class="sanctum-main">
+      <div id="sanctum-custom-mount" class="sanctum-custom-mount" hidden></div>
+      <div id="sanctum-default-shell" class="sanctum-default-shell">
+      <section class="sanctum-hero-stele">
+        <div class="stele-identity">
+          <div class="stele-eyebrow">
+            <span id="stele-latin" class="stele-latin">I · ZEUS</span>
+            <span class="stele-divider">/</span>
+            <span id="stele-phase" class="stele-phase">首批核心 · 底座就绪</span>
+            <span id="stele-crest-label" class="stele-crest-name">展翼雷霆双翼鹰 · 十二星盘外环</span>
+          </div>
+          <h2 id="stele-heading-zh" class="stele-heading-zh">宙斯 · 主动式双端个人统帅内殿</h2>
+          <p id="stele-summary" class="stele-summary"></p>
+        </div>
+
+        <div class="stele-emblem-box">
+          <div id="stele-large-crest" class="stele-large-crest" aria-hidden="true"></div>
+          <div class="stele-uri-chip">
+            <span class="uri-key">协议直达</span>
+            <code id="stele-protocol-uri">olympus://zeus</code>
+          </div>
+        </div>
+      </section>
+
+      <section class="sanctum-pillars-section" aria-label="主神核心神职基石">
+        <div class="section-caption-row">
+          <span class="section-roman-tag">ARCHITECTURAL PILLARS</span>
+          <span class="section-zh-tag">内殿四大神职基石（待接入专属业务控件）</span>
+        </div>
+        <div id="sanctum-pillars-grid" class="pillars-grid"></div>
+      </section>
+
+      <section class="sanctum-lower-grid">
+        <article class="stone-card">
+          <header class="stone-card-head">
+            <div>
+              <span class="card-kicker">BUS MODULE &amp; LOCAL ASSET PROBE</span>
+              <h3 class="card-title-zh">分殿按需懒加载契约与资产衔接</h3>
+            </div>
+            <span id="pack-load-badge" class="status-pill status-pill--ok">已懒加载</span>
+          </header>
+          <div id="deity-probe-list" class="kv-spec-list"></div>
+          <p id="deity-probe-note" class="probe-footnote"></p>
+        </article>
+
+        <article class="stone-card">
+          <header class="stone-card-head">
+            <div>
+              <span class="card-kicker">HESTIA WATCHDOG &amp; DUAL CLOCK</span>
+              <h3 class="card-title-zh">赫斯提亚静默内存预算与圆厅神门总览</h3>
+            </div>
+            <button id="btn-trigger-gc" class="stone-action-btn" type="button">触发回收校准</button>
+          </header>
+
+          <div id="hestia-telemetry-list" class="kv-spec-list"></div>
+          <div class="mini-pantheon-strip" id="sanctum-pantheon-strip" aria-label="八扇神门快速切换"></div>
+        </article>
+      </section>
+      </div>
+    </main>
+  </section>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

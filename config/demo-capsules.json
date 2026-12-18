@@ -1,0 +1,873 @@
+{
+  "version": "1.0.0",
+  "description": "Public fictional engineering, systems architecture, and applied mathematics memory capsules for OLYMPUS III · MUSE Demo Sandbox Mode.",
+  "items": [
+    {
+      "key": "mem:demo_hestia_zero_webkit",
+      "wing": "core",
+      "wingEn": "Core",
+      "wingZh": "核心圣龛",
+      "vault": "global_base",
+      "category": "architecture_invariant",
+      "projectScope": "olympus-pantheon",
+      "date": "2026.12.08",
+      "platform": "gemini",
+      "platformLabel": "Gemini · Architecture",
+      "isStarred": true,
+      "privacyLock": 0,
+      "spineLabel": "Hestia 0-WebKit Invariant",
+      "formula": "ri_phys_footprint(Hestia) = 10.4..17.7 MB · otool -L => 0 WebKit",
+      "summaryPreview": "常驻状态栏守护进程物理剥离 WebKit，关窗即调 Darwin.exit(0) 将 220 MB 渲染显存归零释放。",
+      "summaryParagraphs": [
+        "macOS 桌面 AI 工具最常见的资源陷阱是将菜单栏常驻进程与 WebView 渲染视图合驻于同一进程：即便隐藏窗口，WebKit 网络与 GPU 合成缓存仍长期占据 180–260 MB 物理内存。",
+        "OLYMPUS 确立双进程瞬态壳不变量：常驻守护 OlympusDaemon 仅链接纯 Cocoa 与 libproc（构建脚本通过 otool -L 强制门禁校验零 WebKit 依赖）；无边框视窗 OlympusUI 按需拉起，等待 WebGL2 首帧纹理就绪后再做 0.36s CoreAnimation 浮现消灭白闪，关窗瞬间执行 Darwin.exit(0) 让内核 100% 回收渲染显存。"
+      ],
+      "keyTakeaways": [
+        "构建期硬门禁：native/build.sh 对守护二进制执行 otool -L 扫描，一旦检出 WebKit 立即非零退出阻断打包。",
+        "度量口径统一：直接调用 Darwin proc_pid_rusage(RUSAGE_INFO_V4) 读取 ri_phys_footprint，零 ps 子进程开销。",
+        "通知信使解耦：将右上角通知拆分为零常驻微包 OlympusHerald.app，避免重签主应用破坏 macOS TCC 权限绑定。"
+      ],
+      "truthFiles": [
+        { "name": "OlympusDaemon.swift", "path": "native/OlympusDaemon.swift" },
+        { "name": "OlympusUI.swift", "path": "native/OlympusUI.swift" },
+        { "name": "build.sh", "path": "native/build.sh" }
+      ],
+      "marginalia": "实测待机总物理内存（Hestia + 48MB 上限 Bus）稳定在 34–41 MB 区间，静置 CPU 0.0%。",
+      "continuationPrompt": "请基于双进程瞬态壳不变量（OlympusDaemon 0 WebKit + OlympusUI 关窗 Darwin.exit(0)）继续核查 native/ 与 src/bus.mjs 的生命周期衔接。"
+    },
+    {
+      "key": "sess:11111111-2222-4333-8444-555555555501",
+      "conversationId": "11111111-2222-4333-8444-555555555501",
+      "wing": "core",
+      "wingEn": "Core",
+      "wingZh": "核心圣龛",
+      "vault": "work_research",
+      "category": "lossless_relay",
+      "projectScope": "muse-memory-hub",
+      "date": "2026.12.14",
+      "platform": "gemini",
+      "platformLabel": "Gemini · Lossless Relay II",
+      "isStarred": true,
+      "privacyLock": 0,
+      "spineLabel": "Lossless Verbatim Relay",
+      "formula": "Reduction = 97.4% (4.50 MiB -> 118 KiB) · Verbatim SHA-256 = 100%",
+      "summaryPreview": "零大模型摘要幻觉的确定性流式接力卷轴：剥离 97% 工具施工废料，100% 逐字节保留用户每轮原话。",
+      "summaryParagraphs": [
+        "传统长会话压缩依赖大模型改写摘要，极易在多代续聊后丢失数值约束、路径边界与否决决策。MUSE 采用确定性流式编译器：以 64 KiB 固定缓冲区配合有状态 StringDecoder('utf8') 逐行扫描原始会话日志，跨块多字节汉字与 Emoji 零 U+FFFD 截断。",
+        "所有非对话施工日志与中间排错草稿被物理剥离，用户每轮原始指令经 12 类凭据脱敏后按整轮边界写入不可变 Markdown 卷轴并附 SHA-256 锚点；同时通过 PreToolUse 钩子拦截超过 45 行的原始 transcript 读取，从根源阻断上下文二次爆炸。"
+      ],
+      "keyTakeaways": [
+        "48 MB 堆上限下流式编译 850 轮（4.5 MiB）长会话，V8 heapUsed 峰值仅 25.52 MiB。",
+        "真·完全收尾防抢跑门禁（True Quiescent Idle Guard）：自动探测未决后台任务与运行中子代理，未收尾前绝不提前封卷。",
+        "多代谱系拓扑折叠：父子续篇按拓扑序合并轮数、最高单调隐私锁与多代手札批注。"
+      ],
+      "truthFiles": [
+        { "name": "muse.mjs", "path": "src/deities/muse.mjs" },
+        { "name": "muse-renderer.js", "path": "public/sanctums/muse-renderer.js" }
+      ],
+      "relayMeta": {
+        "hasCompiledRelay": true,
+        "verbatimTurnCount": 42,
+        "verbatimTurnMatchPct": 100,
+        "estimatedContextReductionPct": 97.4,
+        "archiveBytes": 120832
+      },
+      "marginalia": "已通过 315 项隔离沙箱断言 × 10 轮连续浸泡测试（3,150 次断言 0 失败）。",
+      "continuationPrompt": "[Demo Lossless Relay Scroll · Turn 1..42 Verified SHA-256]\n请先只读核对当前工程目录与卷轴锚点，按「① 核心理解与已锁边界 → ② 已落盘成果与现状 → ③ 下一步实施计划」三段式汇报。"
+    },
+    {
+      "key": "mem:demo_panini_conformal_rotunda",
+      "wing": "core",
+      "wingEn": "Core",
+      "wingZh": "核心圣龛",
+      "vault": "work_research",
+      "category": "graphics_webgl2",
+      "projectScope": "olympus-pantheon",
+      "date": "2026.12.09",
+      "platform": "codex",
+      "platformLabel": "Codex · WebGL2 GLSL",
+      "isStarred": true,
+      "privacyLock": 0,
+      "spineLabel": "Conformal Panini Projection",
+      "formula": "S = (k + 1) / (k + cos φ) · PANINI_K = 2.15, F_h = 1080, F_v = 748",
+      "summaryPreview": "单全屏无顶点缓冲三角形驱动 120fps 八门圆厅，解析逆帕尼尼变换实现零 DOM 热区的纯三维射线拾取。",
+      "summaryParagraphs": [
+        "标准透视投影在大视场角旋转圆厅时会导致两侧科林斯石柱严重横向拉宽失真，而柱面等距投影又会使水平横梁弯曲。万神圆厅在 GLSL ES 3.00 片元着色器中采用保角立体帕尼尼投影（Conformal Stereographic Panini），令斜向石门的径向水平拉伸率与垂直缩放率 1:1 相等。",
+        "穹顶 24 格古罗马藻井与天眼日月采用数值稳定的 Citardauq 二次方程根公式与柱廊实时刚性焊接旋转；JS 侧 pickDoorAtClientPoint 严格执行着色器逆变换，无需任何悬浮 HTML 矩形框即可精确拾取三维门扇与顶心天眼，阻尼静止后立即取消 RAF 实现 0% 待机 CPU。"
+      ],
+      "keyTakeaways": [
+        "gl_VertexID 单三角形全屏绘制 + preserveDrawingBuffer: false，将 WebKit Metal 帧缓冲带宽减半。",
+        "机械星盘预烘焙 2x Retina Path2D 裁剪轨，动画帧循环内零临时对象分配与零 GC 抖动。",
+        "1376:768 比例锁窗口缩放联动 pageZoom，确保圆厅天眼与底部星盘在任意屏幕尺寸下绝不裁切。"
+      ],
+      "truthFiles": [
+        { "name": "rotunda-gl.js", "path": "public/rotunda-gl.js" },
+        { "name": "app.js", "path": "public/app.js" }
+      ],
+      "marginalia": "点击顶心天眼（Oculus）可在 240ms 内无位移切换 D-01 帕罗斯白昼与 N-03 星夜玄武岩双境。",
+      "continuationPrompt": "请审阅 public/rotunda-gl.js 中的保角帕尼尼正向着色器与 pickDoorAtClientPoint 逆向射线拾取一致性。"
+    },
+    {
+      "key": "mem:demo_hermes_four_layer_allowlist",
+      "wing": "core",
+      "wingEn": "Core",
+      "wingZh": "核心圣龛",
+      "vault": "global_base",
+      "category": "security_isolation",
+      "projectScope": "olympus-pantheon",
+      "date": "2026.12.11",
+      "platform": "codex",
+      "platformLabel": "Codex · Security Audit",
+      "isStarred": true,
+      "privacyLock": 0,
+      "spineLabel": "4-Layer Allowlist Isolation",
+      "formula": "Allowlist(Isolated) = {zeus, muse, olympus, hestia} · ProdGuard = 503 Blocked",
+      "summaryPreview": "隔离测试严禁用黑名单：从总线路由、子神入口、引擎单例到 C 代理客户端建立四层硬拦截保护宿主机网络。",
+      "summaryParagraphs": [
+        "复盘一次关键工程教训：早期隔离测试虽在启动时跳过 Hermes 初始化，但当测试用例请求懒加载路由时，默认单例因临时目录无状态文件而回落未连接态，误向宿主机在线守护发送停止指令。",
+        "由此确立「测试隔离必须采用 Allowlist 而非 Denylist」铁律：在 bus.mjs 路由分发前、deities/hermes.mjs 入口、hermes/engine.mjs 惰性存根及最底层 guard-client.v16.2.mjs 建立四层物理拒止，并在回归测试中加入宿主机守护 PID 恒定不变的金丝雀断言。"
+      ],
+      "keyTakeaways": [
+        "第 1 层：bus.mjs 在动态 import() 前拦截非白名单命名空间并返回 503 ISOLATED_ROUTE_DISABLED。",
+        "第 2–3 层：引擎在隔离环境变量下跳过单例实例化，彻底消除模块导入期磁盘与子进程副作用。",
+        "第 4 层：guard-client.v16.2.mjs 通过 realpathSync 比对生产特权目录，物理拒绝任何误绑定调用。"
+      ],
+      "truthFiles": [
+        { "name": "bus.mjs", "path": "src/bus.mjs" },
+        { "name": "guard-client.v16.2.mjs", "path": "src/hermes/guard-client.v16.2.mjs" },
+        { "name": "batch_a.test.mjs", "path": "scripts/zeus-audit/batch_a.test.mjs" }
+      ],
+      "marginalia": "同步在公开版增设免特权 Read-Only Sandbox Preview 模式，无 setuid 二进制时自动返回 RFC 5737 虚构沙盘。",
+      "continuationPrompt": "请核查 src/bus.mjs 与 src/hermes/engine.mjs 的四层测试隔离与只读沙盘预览模式边界。"
+    },
+    {
+      "key": "mem:demo_zeus_aegis_atomic_warrant",
+      "wing": "core",
+      "wingEn": "Core",
+      "wingZh": "核心圣龛",
+      "vault": "work_research",
+      "category": "agent_governance",
+      "projectScope": "olympus-pantheon",
+      "date": "2026.12.10",
+      "platform": "claude",
+      "platformLabel": "Claude · Agent Safety",
+      "isStarred": true,
+      "privacyLock": 0,
+      "spineLabel": "Aegis L3 Atomic Warrant",
+      "formula": "UPDATE warrants SET status='executing' WHERE id=? AND status='pending' (changes===1)",
+      "summaryPreview": "三阶神盾权限分级与单条原子 SQL 抢占状态机，确保桌面通知与移动端并发点击「准奏」时严格只执行一次。",
+      "summaryParagraphs": [
+        "I · ZEUS 将本地 Agent 工具严格划分为三阶：L1 只读绿通（负载体检、防 SSRF 网页提取）、L2 受控写前快照备份（COPYFILE_EXCL 生成 0600 历史快照并防软链逃逸）、L3 高危双端敕书拦截（拦截 rm、sudo、kill、launchctl、命令替换等 16 类高危模式）。",
+        "当后台异步任务触发 L3 敕书时，任务将完整工具批次序列化为 <= 96 KB 的结构化 Checkpoint 挂起；审批端采用单条原子 SQL CAS 状态迁移（pending -> executing），杜绝双端同时点击导致的二次重放，执毕后自动唤醒原任务折叠回执继续推理。"
+      ],
+      "keyTakeaways": [
+        "结构化 Checkpoint 压缩按 4 级对象优先级裁剪历史大参数，绝不粗暴截断 JSON 字节导致语法损坏。",
+        "SHA-256 规范化参数回执表（task_tool_receipts）保障崩溃恢复时只读工具零重复请求、副作用工具零重放。",
+        "所有敕书自带 10 分钟 TTL 过期作废机制，防止陈旧高危指令被延迟误触。"
+      ],
+      "truthFiles": [
+        { "name": "tools.mjs", "path": "src/zeus/tools.mjs" },
+        { "name": "task-runner.mjs", "path": "src/zeus/task-runner.mjs" }
+      ],
+      "marginalia": "可在 ZEUS 内殿 Aegis 分屏直接点击演练敕书体验 pending -> approved 原子流转。",
+      "continuationPrompt": "请检查 src/zeus/tools.mjs 中 decideAndExecuteWarrant 的 CAS 原子抢占与 task-runner.mjs 恢复衔接。"
+    },
+    {
+      "key": "mem:demo_zero_npm_48mb_budget",
+      "wing": "core",
+      "wingEn": "Core",
+      "wingZh": "核心圣龛",
+      "vault": "global_base",
+      "category": "engineering_discipline",
+      "projectScope": "global",
+      "date": "2026.12.07",
+      "platform": "gemini",
+      "platformLabel": "Gemini · Core Principle",
+      "isStarred": true,
+      "privacyLock": 0,
+      "spineLabel": "Zero NPM & 48MB Heap Cap",
+      "formula": "dependencies = 0 · --max-old-space-size=48 · node:sqlite WAL",
+      "summaryPreview": "全栈坚持 0 node_modules 与 48 MB V8 老生代堆上限，用 Node 22 原生 SQLite、流式管线与手写状态机消除供应链膨胀。",
+      "summaryParagraphs": [
+        "个人常驻基础设施应当像系统内核组件一样克制：不引入动辄数百兆的第三方依赖树，彻底免除供应链投毒风险与版本腐烂，任意机器仅凭 Node.js 22+ 标准库即可一行命令跑通全部控制总线与测试。",
+        "在 48 MB 严格堆上限约束下，所有文件服务与日志扫描均必须采用有界流式处理：静态大字体切片使用 16 KB highWaterMark 配合 stream.pipeline 与客户端断连自动销毁流（0 FD 泄漏）；跨表全文召回采用 SQL INSTR+SUBSTR 局部窗口截取，单次查询堆增量低于 2 MB。"
+      ],
+      "keyTakeaways": [
+        "基于 node:sqlite 原生构建三套职责隔离的 WAL 数据库，退出时执行 PRAGMA wal_checkpoint(TRUNCATE)。",
+        "自研严格 JSON 解析器（C11 cjson_strict.c）、TOML 语法状态机与 JSON-RPC 2.0 MCP 双传输桥接。",
+        "关窗断开 SSE 连接 500ms 后自动触发 global.gc() 并将物理内存水位记入 hestia_audit 环形账本。"
+      ],
+      "truthFiles": [
+        { "name": "bus.mjs", "path": "src/bus.mjs" },
+        { "name": "cjson_strict.c", "path": "native/hermes-c-guard/cjson_strict.c" }
+      ],
+      "marginalia": "连续 25 次 84MB 字体首包断连压测，进程文件描述符从基线 26 精确回到 26（leakedFds = 0）。",
+      "continuationPrompt": "请复核 src/bus.mjs 在 48 MB V8 堆约束下的流式静态文件管线与 SSE 闲置 GC 回收逻辑。"
+    },
+    {
+      "key": "mem:demo_muse_cross_project_isolation",
+      "wing": "core",
+      "wingEn": "Core",
+      "wingZh": "核心圣龛",
+      "vault": "global_base",
+      "category": "context_routing",
+      "projectScope": "muse-memory-hub",
+      "date": "2026.12.12",
+      "platform": "claude",
+      "platformLabel": "Claude · Memory Router",
+      "isStarred": true,
+      "privacyLock": 0,
+      "spineLabel": "Scope Boundary & Anti-Bleed",
+      "formula": "ID = cap:sha1(vault : normScope : cleanTitle)[0..14]",
+      "summaryPreview": "严格目录树边界匹配与作用域主键哈希隔离，彻底杜绝同名工程规范跨项目串味与前缀子串误唤醒。",
+      "summaryParagraphs": [
+        "多项目并行开发时，若仅按标题去重或用简单字符串前缀匹配工作目录，/workspace/train-notes 会误唤醒 /workspace/train 的专属记忆，不同仓库下的《测试运行规范》也会相互覆盖。",
+        "MUSE 在读取侧强制 path.resolve 规范化并校验 normCwd === normProj || normCwd.startsWith(normProj + '/')，同时屏蔽 src、app、docs、test 等 23 个泛目录词的关键词退化唤醒；在写入侧将规范化 project_scope 纳入 SHA-1 幂等主键，并持久化每会话已注入 ID 集合实现后续轮次 0 重复 Token 注入。"
+      ],
+      "keyTakeaways": [
+        "AI 会话每轮在 BEGIN IMMEDIATE 事务中重算意图交集：一旦切回代码/通用话题立即吊销私密舱授权。",
+        "UI 桌面窗口使用仅存 SHA-256 哈希的短期能力令牌（X-Muse-Window-Token），绝不污染后台活跃 AI 会话作用域。",
+        "未解锁态下私密舱计数恒置 null 并统一返回零差异 404，彻底消除总数减法侧信道。"
+      ],
+      "truthFiles": [
+        { "name": "muse.mjs", "path": "src/deities/muse.mjs" }
+      ],
+      "marginalia": "四端（Gemini / Codex / Claude Code / ZCode）共享同一套去重与作用域隔离语义。",
+      "continuationPrompt": "请说明 MUSE 如何同时保证桌面端单窗阅览解锁与后台 AI 编程会话的物理分表隔离。"
+    },
+    {
+      "key": "mem:demo_adversarial_audit_harness",
+      "wing": "core",
+      "wingEn": "Core",
+      "wingZh": "核心圣龛",
+      "vault": "global_base",
+      "category": "quality_engineering",
+      "projectScope": "global",
+      "date": "2026.12.15",
+      "platform": "zcode",
+      "platformLabel": "ZCode · Harness Eng",
+      "isStarred": true,
+      "privacyLock": 0,
+      "spineLabel": "Adversarial Audit Harness",
+      "formula": "Spec -> Implementation -> Adversarial Audit -> Fault-Injection Sandbox -> Seal",
+      "summaryPreview": "跨模型对抗性代码审查与故障注入沙箱方法论：不以“能跑”为终点，用可复现的自动化证据链闭环边界缺陷。",
+      "summaryParagraphs": [
+        "在 AI 辅助高密度系统研发中，真正的工程护城河在于不变量定义与对抗性验收体系（Harness Engineering）。每个核心模块交付前均先编写含 SHA-256 清单与威胁模型边界的审计卷宗，交由异构模型以纯挑刺视角执行安全与并发审查。",
+        "针对审查检出的竞态、断连、崩溃死循环与网卡半途失败等深水区问题，全部转化为 os.tmpdir() 下的零副作用故障注入单测（涵盖 10,300+ 行测试代码），通过连续多轮浸泡核验后方才签署封版。"
+      ],
+      "keyTakeaways": [
+        "明确界定单机单管理员 UID 威胁模型，诚实记录残余边界，绝不夸大安全承诺。",
+        "任何系统级变更前均准备纯 POSIX 离线自救回退脚本，确保任意阶段失败均可在 5 秒内无损回滚。",
+        "文档、代码与自动化断言三位一体对齐。"
+      ],
+      "truthFiles": [
+        { "name": "ENGINEERING_POSTMORTEMS.md", "path": "docs/ENGINEERING_POSTMORTEMS.md" }
+      ],
+      "marginalia": "工程复盘白皮书已收录 4 个代表性生产级排障闭环案例。",
+      "continuationPrompt": "请查阅 docs/ENGINEERING_POSTMORTEMS.md 并总结四个核心故障定位与自动化验证设计。"
+    },
+    {
+      "key": "mem:demo_epipolar_geometry_svd",
+      "wing": "academy",
+      "wingEn": "Academy",
+      "wingZh": "学术科研",
+      "vault": "work_research",
+      "category": "3d_vision_math",
+      "projectScope": "3d-vision-study",
+      "date": "2026.11.28",
+      "platform": "gemini",
+      "platformLabel": "Gemini · 3D Vision",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "Essential Matrix & SVD",
+      "formula": "x_2^T E x_1 = 0,  E = [t]_x R = U diag(1, 1, 0) V^T",
+      "summaryPreview": "对极几何本质矩阵的秩 2 流形投影与四组候选位姿的正深度（Cheirality）唯一解判据推导。",
+      "summaryParagraphs": [
+        "在已标定内参 K 的双视图几何中，归一化平面齐次坐标满足对极约束 x_2^T E x_1 = 0。由于本质矩阵 E = [t]_x R 具有两个相等非零奇异值与一个零奇异值的内在代数结构（5 自由度），线性八点法求得的最小二乘解需经 SVD 投影至 diag(1,1,0) 流形。",
+        "对投影后的 E 分解会得到 (R_1, +t), (R_1, -t), (R_2, +t), (R_2, -t) 四组刚体变换候选解；仅有一组能使三角化还原的三维点在两台相机坐标系下的深度 Z_1 > 0 且 Z_2 > 0（Cheirality 条件）。"
+      ],
+      "keyTakeaways": [
+        "Hartley 归一化（平移质心至原点并缩放均方根距离至 √2）可将八点法线性方程组条件数改善数个数量级。",
+        "纯旋转退化（t -> 0）时对极几何失效，应通过单应矩阵 H 模型评分（如对称转移误差）做模型选择。",
+        "RANSAC 内点判据优先使用 Sampson 一阶几何距离近似而非纯代数残差。"
+      ],
+      "truthFiles": [],
+      "marginalia": "数值实验验证：未做坐标归一化时 1px 高斯像素噪声即可令奇异值比发散。",
+      "continuationPrompt": "请继续推导从本质矩阵 E 恢复位姿后，基于中点法与线性 DLT 的三维点三角化误差特性对比。"
+    },
+    {
+      "key": "mem:demo_3dgs_splatting_jacobian",
+      "wing": "academy",
+      "wingEn": "Academy",
+      "wingZh": "学术科研",
+      "vault": "work_research",
+      "category": "3d_reconstruction",
+      "projectScope": "3d-vision-study",
+      "date": "2026.12.02",
+      "platform": "claude",
+      "platformLabel": "Claude · Paper Study",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "3DGS EWA Jacobian & Alpha",
+      "formula": "Σ' = J W Σ W^T J^T,  Σ = R S S^T R^T,  C = Σ c_i α_i Π(1 - α_j)",
+      "summaryPreview": "三维高斯泼溅（3D Gaussian Splatting）局部仿射投影雅可比推导与协方差半正定参数化约束。",
+      "summaryParagraphs": [
+        "3DGS 将场景表示为显式各向异性三维高斯椭球：为确保梯度下降过程中协方差矩阵 Σ 恒保持对称半正定，不直接优化 Σ 元素，而是将其参数化为单位四元数旋转矩阵 R 与对数尺度对角阵 S 的乘积 Σ = R S S^T R^T。",
+        "由于透视投影是非线性映射，遵照 Zwicker EWA Splatting 理论，在各高斯中心相机坐标 (t_x, t_y, t_z) 处做一阶泰勒展开，以局部仿射雅可比矩阵 J 将三维协方差映射至二维图像平面 Σ'（取左上 2×2 子块并加 0.3 像素低通滤波防止亚像素混叠闪烁）。"
+      ],
+      "keyTakeaways": [
+        "16×16 屏幕瓦片（Tile-based）并行光栅化：按 [tile_id | depth_key] 64 位键做单次 GPU 基数排序，彻底规避逐像素光线步进。",
+        "前向体积混合按从近到远累积透射率 T_i，当 T_i < 10^-4 时提前终止瓦片线程束；反向传播从远到近利用最终累积值 O(1) 递推恢复中间 T_i。",
+        "自适应密度控制定期对大位置梯度区域执行克隆（欠重建）与分裂（过重建）。"
+      ],
+      "truthFiles": [],
+      "marginalia": "重点理解透视边缘超大视场角下仿射近似 J 的误差边界与近裁剪面保护。",
+      "continuationPrompt": "请展开推导 3DGS 光栅化反向传播中如何利用最终透射率 T_final 逆序递推每枚高斯的权重梯度。"
+    },
+    {
+      "key": "mem:demo_se3_lie_algebra_gauss_newton",
+      "wing": "academy",
+      "wingEn": "Academy",
+      "wingZh": "学术科研",
+      "vault": "work_research",
+      "category": "lie_groups_optimization",
+      "projectScope": "3d-vision-study",
+      "date": "2026.11.24",
+      "platform": "codex",
+      "platformLabel": "Codex · Math Notes",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "SE(3) Lie Algebra &LM",
+      "formula": "T <- exp(ξ^) T,  ∂(T p)/∂ξ = [ I_3  -(R p + t)^ ]",
+      "summaryPreview": "李群 SE(3) 流形上的左扰动雅可比推导与 Bundle Adjustment 舒尔补（Schur Complement）稀疏加速。",
+      "summaryParagraphs": [
+        "旋转矩阵 SO(3) 与刚体变换矩阵 SE(3) 对加法不封闭，直接对 12 个矩阵元素做无约束优化会破坏正交性与行列式为 1 的流形结构。通过在切空间 se(3) 引入 6 维微小左扰动 ξ = (ρ, φ)^T，利用指数映射更新 T <- exp(ξ^) T，即可进行无奇异性的无约束非线性最小二乘迭代。",
+        "在大规模光束法平差（Bundle Adjustment）中，海森近似矩阵 H = J^T J 的路标点对角块 H_pp 为严格的 3×3 块对角阵，求逆复杂度仅 O(N)；利用舒尔补先消去数万个三维路标变量、仅求解小规模相机位姿增量，是现代视觉 SLAM 实时优化的数学基石。"
+      ],
+      "keyTakeaways": [
+        "罗德里格斯公式在小角度 ||φ|| -> 0 时应切换至泰勒级数展开 sin θ / θ ≈ 1 - θ^2/6，防止除零数值下溢。",
+        "Levenberg-Marquardt 阻尼因子 μ 根据实际下降量与近似模型预测下降量之比 ρ 动态伸缩，兼顾梯度下降全局收敛与高斯牛顿二阶速率。",
+        "结合 Huber 或 Cauchy 鲁棒核函数抑制误匹配外点对平方残差的二次方放大效应。"
+      ],
+      "truthFiles": [],
+      "marginalia": "左扰动与右扰动雅可比仅相差伴随变换 Ad_T，工程实现务必在整套求解器中保持扰动约定一致。",
+      "continuationPrompt": "请用 Python/NumPy 编写一个 30 行以内的 SO(3) 罗德里格斯指数映射与左扰动数值梯度校验脚本思路。"
+    },
+    {
+      "key": "mem:demo_sdf_volume_rendering_eikonal",
+      "wing": "academy",
+      "wingEn": "Academy",
+      "wingZh": "学术科研",
+      "vault": "work_research",
+      "category": "neural_surfaces",
+      "projectScope": "3d-vision-study",
+      "date": "2026.12.04",
+      "platform": "gemini",
+      "platformLabel": "Gemini · Surface Recon",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "NeuS Unbiased SDF Density",
+      "formula": "||∇f(x)||_2 = 1 (Eikonal) · ρ(t) = max((-dΦ_s/dt) / Φ_s(f(p(t))), 0)",
+      "summaryPreview": "符号距离场（SDF）转无偏体积渲染密度的极值对齐条件与 Eikonal 程函正则化几何解释。",
+      "summaryParagraphs": [
+        "原始 NeRF 的体密度场 σ(x) 缺乏明确等值面定义，直接提取 Marching Cubes 网格易出现表面噪声与空洞。将几何隐式表示为符号距离场 f(x)（零等值面 {x | f(x)=0} 即物体表面）并施加 Eikonal 正则项 E(||∇f||_2 - 1)^2，可强制隐式场在空间处处保持单位梯度范数。",
+        "NeuS 证明：若简单地把逻辑斯蒂密度峰值直接当作体渲染不透明度，在视线斜交表面时会产生一阶深度偏移；唯有通过 S-density 累积分布导数构造不透明率 ρ(t)，才能在一阶线性 SDF 近似下严格保证体积渲染权重峰值精确落于零等值面交点 t*。"
+      ],
+      "keyTakeaways": [
+        "可学习尺度参数 s 随训练步数退火增大（1/s -> 0），使权重分布从宽平滑核渐进收敛至表面狄拉克脉冲。",
+        "多分辨率哈希网格编码（Instant-NGP）求二阶空间导数时，需注意三线性插值网格边界梯度不连续引起的法向条纹，可辅以有限差分平滑。",
+        "室内弱纹理平面区域引入单目法向先验或曼哈顿平面一致性约束可显著消除凹陷歧义。"
+      ],
+      "truthFiles": [],
+      "marginalia": "对比了拉普拉斯曲率正则与有限差分 Eikonal 梯度在细薄结构上的保边权衡。",
+      "continuationPrompt": "请证明在一阶平面近似 f(p(t)) = -cos(θ)·(t - t*) 下，NeuS 权重函数 w(t) 在 t = t* 处取得严格极大值。"
+    },
+    {
+      "key": "mem:demo_sh_lighting_bandlimit",
+      "wing": "academy",
+      "wingEn": "Academy",
+      "wingZh": "学术科研",
+      "vault": "work_research",
+      "category": "computer_graphics",
+      "projectScope": "3d-vision-study",
+      "date": "2026.11.19",
+      "platform": "zcode",
+      "platformLabel": "ZCode · Graphics Math",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "Spherical Harmonics Lighting",
+      "formula": "f(ω) ≈ Σ_{l=0}^L Σ_{m=-l}^l c_l^m Y_l^m(ω) · (L+1)^2 coeffs/channel",
+      "summaryPreview": "球面调和函数（Spherical Harmonics）在辐射场视角相关外观编码与漫反射环境光卷积中的频域截断特性。",
+      "summaryParagraphs": [
+        "实球谐函数 Y_l^m(θ, φ) 构成单位球面 S^2 上平方可积函数空间 L^2(S^2) 的标准正交基，等价于傅里叶级数在球面流形上的推广。低阶项（l=0,1,2，共 9 个系数）即可捕获全部低频漫反射与柔和光泽变化。",
+        "由 Funk-Hecke 卷积定理，朗伯漫反射余弦核 max(n·ω, 0) 在 l=2 阶以上高频能量迅速衰减超过 99%，因此仅用 9 个球谐向量系数即可在片元着色器中以单次二次型运算实时求值任意全景环境光照；而在 3DGS 中，采用 L=3（每通道 16 系数，RGB 共 48 浮点数）按训练迭代渐进解锁高阶频段，可防止早期视角过拟合。"
+      ],
+      "keyTakeaways": [
+        "球谐基对旋转封闭（Wigner D-matrix）：旋转场景或光源仅在同一阶 l 的 2l+1 维子空间内做正交混合，绝不产生频谱泄漏。",
+        "高频镜面高光若强行用低阶球谐逼近会产生吉布斯振铃（负亮度伪影），需配合各向异性高斯叠加或分离镜面反射波瓣。",
+        "渐进频段课程学习（先训练 l=0 漫反射基色再每 1000 步升一阶）能显著稳定几何形状收敛。"
+      ],
+      "truthFiles": [],
+      "marginalia": "3DGS 显存大头恰在 45 个高阶 SH 系数（占单高斯属性 ~75%），量化压缩常针对 l>=1 阶做码本聚类。",
+      "continuationPrompt": "请分析三维高斯属性中 l>=1 球谐系数的矢量量化（VQ）与半精度压缩对 PSNR 的影响。"
+    },
+    {
+      "key": "mem:demo_citardauq_numerical_stability",
+      "wing": "academy",
+      "wingEn": "Academy",
+      "wingZh": "学术科研",
+      "vault": "work_research",
+      "category": "numerical_analysis",
+      "projectScope": "olympus-pantheon",
+      "date": "2026.12.08",
+      "platform": "codex",
+      "platformLabel": "Codex · Numerical GLSL",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "Citardauq Quadratic Stability",
+      "formula": "q = -0.5 * (b + sign(b) * sqrt(b^2 - 4ac)),  x_1 = q/a,  x_2 = c/q",
+      "summaryPreview": "片元着色器 float32 精度下用 Citardauq 求根公式消除射线-球面相交的灾难性相消（Catastrophic Cancellation）。",
+      "summaryParagraphs": [
+        "在 GLSL ES 3.00 highp float（23 位有效尾数）中计算射线与穹顶球面或柱面相交时，当二次项系数 a 极小或 b^2 >> |4ac| 时，教科书公式 (-b + sqrt(b^2 - 4ac)) / (2a) 会发生两个近似相等浮点数相减，有效数字瞬间损失过半，在穹顶藻井接缝处表现为肉眼可见的摩尔纹抖动。",
+        "改用数值分析中的 Citardauq 公式：始终令 b 与根号项同号相加以构造绝对值最大的中间量 q，再由韦达定理 x_2 = c / q 求取小根，全视场角内零有效位抵消。"
+      ],
+      "keyTakeaways": [
+        "GPU 着色器几何求交务必检查掠射角（grazing angle）与远距离圆心偏移下的判别式有效精度。",
+        "预先将球心平移至射线起点局部坐标系（令 c = ||o - center||^2 - R^2 在小位移下求值）可进一步压缩舍入误差。",
+        "已在 public/rotunda-gl.js 的穹顶与石柱求交函数中全量落地。"
+      ],
+      "truthFiles": [
+        { "name": "rotunda-gl.js", "path": "public/rotunda-gl.js" }
+      ],
+      "marginalia": "Retina 2x 放大检视天眼金环边缘，帧间旋转零锯齿跳变。",
+      "continuationPrompt": "请核查 public/rotunda-gl.js 中穹顶与柱廊几何求交的浮点稳定性实现。"
+    },
+    {
+      "key": "mem:demo_fts5_trigram_triggers",
+      "wing": "academy",
+      "wingEn": "Academy",
+      "wingZh": "学术科研",
+      "vault": "work_research",
+      "category": "database_indexing",
+      "projectScope": "muse-memory-hub",
+      "date": "2026.12.13",
+      "platform": "codex",
+      "platformLabel": "Codex · SQLite FTS5",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "SQLite Trigram FTS5 Triggers",
+      "formula": "USING fts5(..., tokenize='trigram') + AFTER INSERT/UPDATE/DELETE Triggers",
+      "summaryPreview": "零外部分词器依赖的中英混合毫秒级子串检索，以及用数据库原子触发器根治 FTS5 孤儿索引不变量。",
+      "summaryParagraphs": [
+        "中英文混合代码记忆库检索常面临分词痛点：英文标识符含连字符与版本号（如 v16.2、guard_http_tx），中文技术词又常为未登录新词。SQLite 内置 FTS5 trigram 分词器无需任何外部 C 分词扩展，即可对 >= 3 字符的任意中英子串提供倒排索引加速，1–2 字符短词自动无缝回退参数化 LIKE。",
+        "针对早期应用层多分支手工维护虚表曾遗留孤儿索引的问题，将索引同步逻辑下沉为 SQLite 数据库级 AFTER INSERT / DELETE / UPDATE 触发器，仅当会话未折叠（merged_into = ''）时驻留索引，从数据库事务层根除主表与全文索引的差集。"
+      ],
+      "keyTakeaways": [
+        "所有磁盘 JSONL / Zstandard 流式读取必须移出 SQLite 写事务，按 50 条短事务分批提交，避免阻塞并发读连接。",
+        "Zstandard 历史归档解压强制设置 maxOutputLength = 32 MiB 防解压炸弹耗尽 48 MB 进程堆。",
+        "封版测试每次自动对账主表活跃集与 FTS5 集合，强制断言 orphan = 0, missing = 0, duplicate = 0。"
+      ],
+      "truthFiles": [],
+      "marginalia": "万级历史对话段落子串检索延迟稳定在 1.8 ms 以内。",
+      "continuationPrompt": "请讲解 SQLite WAL 模式下 trigram FTS5 虚表触发器与短事务批量写入的配合要点。"
+    },
+    {
+      "key": "mem:demo_camera_calibration_zhang",
+      "wing": "academy",
+      "wingEn": "Academy",
+      "wingZh": "学术科研",
+      "vault": "work_research",
+      "category": "camera_geometry",
+      "projectScope": "3d-vision-study",
+      "date": "2026.11.15",
+      "platform": "gemini",
+      "platformLabel": "Gemini · Study Block",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "Planar Homography & IAC",
+      "formula": "h_1^T ω h_2 = 0,  h_1^T ω h_1 = h_2^T ω h_2,  ω = K^{-T} K^{-1}",
+      "summaryPreview": "张正友平面标定法的绝对二次曲线像（IAC）正交约束几何直观：为何至少需要 3 个不同倾斜方向的棋盘格平面。",
+      "summaryParagraphs": [
+        "世界平面 Z=0 到像平面的单应矩阵 H = [h_1, h_2, h_3] = λ K [r_1, r_2, t] 中，旋转列向量满足标准正交性 r_1^T r_2 = 0 与 ||r_1|| = ||r_2||。代入 r_i = (1/λ) K^{-1} h_i，恰好消去未知外参旋转，在绝对二次曲线像 ω = K^{-T} K^{-1}（对称 3×3 矩阵，齐次 5 自由度）上给出每幅视图 2 条线性齐次方程。",
+        "因此，若含像素倾斜（5 内参），至少需要 3 幅非平行姿态的平面视图提供 6 条方程通过 Cholesky 分解唯一恢复内参 K（若假设像素严格矩形 skew=0，则 2 幅非平行视图加主点初值即可求解），随后再联立径向与切向畸变系数做全局重投影非线性精化。"
+      ],
+      "keyTakeaways": [
+        "纯平移移动标定板属于退化运动（旋转列向量张成同一平面法向），无法提供独立新约束！采集时必须大幅改变俯仰与偏航倾角。",
+        "焦距与一阶径向畸变 k_1 在视场中心区域强耦合，棋盘格角点必须覆盖图像四角边缘才能解耦标定 k_1, k_2。",
+        "重投影均方根误差（RMS < 0.25 px）达标外，还需检查残差向量场是否存在系统性旋涡（提示切向或高阶鱼眼模型失配）。"
+      ],
+      "truthFiles": [],
+      "marginalia": "直观记忆：无穷远平面上的圆环点 I=(1,i,0)^T, J=(1,-i,0)^T 在任意三维旋转下不动，其像必落在 ω 上。",
+      "continuationPrompt": "请进一步说明鱼眼大广角镜头下针孔多项式畸变模型为何失效，以及 Kannala-Brandt 等距投影模型的标定差异。"
+    },
+    {
+      "key": "mem:demo_hermes_c11_kqueue_broker",
+      "wing": "atelier",
+      "wingEn": "Atelier",
+      "wingZh": "工程造物",
+      "vault": "work_research",
+      "category": "systems_c11",
+      "projectScope": "olympus-pantheon",
+      "date": "2026.12.12",
+      "platform": "codex",
+      "platformLabel": "Codex · C11 Systems",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "C11 Setuid Transaction Broker",
+      "formula": "cc -std=c11 -O2 -Wall -Wextra -Werror · kqueue EVFILT_PROC · flock",
+      "summaryPreview": "4,175 行零依赖严格 C11 特权事务代理：消除用户态配置提权面，实现连续崩溃自动还原全网卡直连。",
+      "summaryParagraphs": [
+        "为了让非特权 Node.js 控制总线（OlympusBus）能在重启或退出时完全不中断底层网络隧道，同时彻底封堵 root 进程直接加载用户可写目录配置带来的本地提权风险，II · HERMES 将特权边界收敛为单一 C11 二进制 hermes-tun-guard。",
+        "所有候选配置经匿名管道文件描述符传入 C 代理后，由内置严格 JSON 解析器（cjson_strict.c）与白名单 Schema 校验器重建为只读 root 目录下的 active.yaml，对账 SHA-256 与代理组 UDP 属性无误后才原子提交；后台监督进程使用 macOS kqueue EVFILT_PROC 零轮询守望子内核，若 60 秒内连续异常退出达 5 次，自动遍历网卡基线快照恢复直连 DNS 与代理，绝不锁死机器网络。"
+      ],
+      "keyTakeaways": [
+        "kernel.pid.lock 文件描述符不设 O_CLOEXEC 由子进程继承：即便监督器被意外 SIGKILL，孤儿内核仍持有排他锁防止双实例冲突。",
+        "所有非守护子命令均武装 alarm(30) 内核看门狗，杜绝异常阻塞挂死调用方。",
+        "支持 -DCANDIDATE_TEST_MODE=1 非 root 用户态编译，可在临时目录注入端口偏移与模拟崩溃完成 100% 故障注入演练。"
+      ],
+      "truthFiles": [
+        { "name": "hermes_tun_guard_main.c", "path": "native/hermes-c-guard/hermes_tun_guard_main.c" },
+        { "name": "guard_http_tx.c", "path": "native/hermes-c-guard/guard_http_tx.c" },
+        { "name": "guard_schema.c", "path": "native/hermes-c-guard/guard_schema.c" }
+      ],
+      "marginalia": "make -C native/hermes-c-guard check 在 -Wall -Wextra -Werror 下零警告一次编过。",
+      "continuationPrompt": "请审阅 native/hermes-c-guard/hermes_tun_guard_main.c 的 kqueue 子进程守望与崩溃自救流程。"
+    },
+    {
+      "key": "mem:demo_webrtc_stun_fakeip_fix",
+      "wing": "atelier",
+      "wingEn": "Atelier",
+      "wingZh": "工程造物",
+      "vault": "work_research",
+      "category": "network_security",
+      "projectScope": "olympus-pantheon",
+      "date": "2026.12.14",
+      "platform": "codex",
+      "platformLabel": "Codex · Postmortem",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "WebRTC STUN Fake-IP Shield",
+      "formula": "Remove +.stun.*.* from fake-ip-filter => STUN -> 198.18.0.1/16 + UDP 3478 REJECT",
+      "summaryPreview": "捕获并阻断浏览器 IP_BOUND_IF=en0 直绑物理网卡绕过 utun 路由表导致的 WebRTC 真实公网 IP 泄漏。",
+      "summaryParagraphs": [
+        "真机防泄漏验收中发现一个极隐蔽现象：尽管系统已启用 gVisor utun 全局虚拟网卡且 DNS 测漏 34/34 全部通过，但浏览器 WebRTC ICE 探测仍偶发暴露物理网卡真实宽带公网 IP。",
+        "根因定位：配置模板沿用了社区常见的 fake-ip-filter 豁免项 +.stun.*.*，导致 STUN 服务器域名被解析为真实公网 IP；Chromium WebRTC 套接字在 macOS 上通过 setsockopt(IP_BOUND_IF, en0) 强行绑定物理硬件接口直发 UDP 3478，直接绕过了系统默认 utun 路由表！将该豁免移除使全部 STUN 域名落入 198.18.0.1/16 Fake-IP 虚拟网段，并叠加 UDP 3478/5349/19302 REJECT 规则后，WebRTC 泄漏彻底清零。"
+      ],
+      "keyTakeaways": [
+        "同时校准了 Mihomo 对未显式声明 udp 字段的 hysteria2 节点恒回报 udp:true 的行为，修复 C 事务代理回读对账拦截。",
+        "所有海外 DoH 加密名字服务器强制附加 #EXIT-<PRIMARY> 代理链出站，根除“美西出口 IP + 亚太 DNS 解析器”特征分裂。",
+        "静态大流量省流白名单精准剥离 auth.docker.io，保护鉴权令牌与主会话出口同源。"
+      ],
+      "truthFiles": [
+        { "name": "config-synth.v16.2.mjs", "path": "src/hermes/config-synth.v16.2.mjs" },
+        { "name": "rules-manifest.v16.2.json", "path": "src/hermes/rules-manifest.v16.2.json" }
+      ],
+      "marginalia": "工程验收铁律：任何社区默认网络模板（如 fake-ip-filter）都必须逐条用真实协议栈行为反推副作用。",
+      "continuationPrompt": "请核查 src/hermes/config-synth.v16.2.mjs 的 Fake-IP 过滤列表与防分裂同源路由断言向量。"
+    },
+    {
+      "key": "mem:demo_muse_3d_spherocylinder_sleep",
+      "wing": "atelier",
+      "wingEn": "Atelier",
+      "wingZh": "工程造物",
+      "vault": "work_research",
+      "category": "ui_physics_canvas",
+      "projectScope": "olympus-pantheon",
+      "date": "2026.12.09",
+      "platform": "gemini",
+      "platformLabel": "Gemini · Canvas Physics",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "Spherocylinder Physics & Sleep",
+      "formula": "Aspect = 56:20 (2.8:1) · 3x Pre-baked Sprites · 16-Frame Settle => 0% CPU",
+      "summaryPreview": "196 枚离屏预烘焙三维球柱体胶囊刚体碰撞引擎：支持鼠标推挤与手摇圣瓮，沉降 16 帧后自动停表休眠。",
+      "summaryParagraphs": [
+        "III · MUSE 内殿拒绝千篇一律的表格卡片列表，将每条典藏记忆具象化为 2.8:1 比例的帕罗斯雪花玉、青瓷软玉与星夜黑曜石胶囊装入吹制玻璃圣瓮。为在零第三方物理引擎前提下保持 120fps 丝滑帧率，挂载时一次性在离屏 Canvas 以 3x 分辨率预烘焙 6 种石材高光与拉丝琥珀金中环精灵贴图，每帧绘制 196 枚胶囊仅需 < 1.5 ms。",
+        "物理步进器在 (x, y, z, angle) 四自由度空间求解球柱线段最近点冲量、角动量力矩及吹制玻璃弧壁法向反弹，实现上下左右与前后纵深真实推挤滑移；当全瓮平均动能连续 16 帧低于静止阈值时，自动取消 requestAnimationFrame 进入零功耗休眠。"
+      ],
+      "keyTakeaways": [
+        "支持圣瓮（物理碰撞盲抽与搅动）与六层藏书阁（220+ 烫金书脊与大开本双页无标题素笺）一键无缝切换。",
+        "右侧素笺采用零拷贝系统书法字体流（Snell Roundhand + 行楷回退栈），失焦自动落盘手札批注。",
+        "退出私密圣龛时先同步调用 scrubPrivateClientState() 擦除 DOM 与详情缓存，再异步吊销窗口令牌。"
+      ],
+      "truthFiles": [
+        { "name": "muse-renderer.js", "path": "public/sanctums/muse-renderer.js" },
+        { "name": "muse.js", "path": "public/sanctums/muse.js" }
+      ],
+      "marginalia": "试着在圣瓮视图按住拖拽搅动胶囊，或点击顶栏「摇瓮」按钮体验刚体碰撞与自动沉降休眠！",
+      "continuationPrompt": "请审阅 public/sanctums/muse-renderer.js 中 resolveCapsulePairCollision 的三维球柱碰撞与休眠阈值设计。"
+    },
+    {
+      "key": "mem:demo_ssrf_dns_rebinding_bridge",
+      "wing": "atelier",
+      "wingEn": "Atelier",
+      "wingZh": "工程造物",
+      "vault": "work_research",
+      "category": "security_networking",
+      "projectScope": "olympus-pantheon",
+      "date": "2026.12.11",
+      "platform": "codex",
+      "platformLabel": "Codex · SSRF Guard",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "DNS-Pinned Anti-SSRF Guard",
+      "formula": "dns.lookup(all) -> net.BlockList(RFC1918/CGNAT/LinkLocal/ULA) -> Pinned Socket",
+      "summaryPreview": "防 DNS 重绑定（DNS Rebinding）的公网抓取与 Streamable HTTP MCP 客户端桥接器。",
+      "summaryParagraphs": [
+        "当本地 Agent 具备读取任意公网 URL 或连接远端 Streamable HTTP MCP 服务能力时，仅用正则检查主机名字符串无法防御 DNS 重绑定攻击（恶意域名首次解析返回公网 IP、二次连接时切换至 127.0.0.1:17880 或云元数据地址 169.254.169.254）。",
+        "ZEUS 的 validatePublicWebUrl 在发起连接前对全部解析出的 IPv4/IPv6 地址逐一对照 net.BlockList（覆盖环回、RFC1918 内网、100.64.0.0/10 CGNAT、链路本地、多播及 IPv4 映射 IPv6 地址），每一跳 HTTP 重定向均重新执行完整校验，并将外部返回正文包裹于 [untrusted-web] / [untrusted-mcp] 提示词注入隔离边界内。"
+      ],
+      "keyTakeaways": [
+        "本地控制总线 bus.mjs 同步校验精确端口绑定的 Host、Origin 与 Sec-Fetch-Site，不发射任何 CORS 放行响应头。",
+        "所有写向 /api/zeus/* 的变更请求均强制要求常量时间比对（crypto.timingSafeEqual）的本机 0600 api.token。",
+        "Stdio MCP 子进程采用独立进程组按需懒启动，空闲 5 分钟自动整组信号回收至 0 MB。"
+      ],
+      "truthFiles": [
+        { "name": "web-watcher.mjs", "path": "src/zeus/web-watcher.mjs" },
+        { "name": "mcp-bridge.mjs", "path": "src/zeus/mcp-bridge.mjs" },
+        { "name": "guard.mjs", "path": "src/zeus/guard.mjs" }
+      ],
+      "marginalia": "已通过 wave1_tools.test.mjs 与 batch_a.test.mjs 中全部 SSRF、跨站与坏令牌攻击向量回归测试。",
+      "continuationPrompt": "请核查 src/zeus/web-watcher.mjs 与 src/zeus/mcp-bridge.mjs 的公网地址校验与不可信输出包裹实现。"
+    },
+    {
+      "key": "mem:demo_outpost_60s_lease_arbitration",
+      "wing": "atelier",
+      "wingEn": "Atelier",
+      "wingZh": "工程造物",
+      "vault": "work_research",
+      "category": "distributed_systems",
+      "projectScope": "olympus-pantheon",
+      "date": "2026.12.14",
+      "platform": "claude",
+      "platformLabel": "Claude · Distributed Lease",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "60s Dual-Realm Lease Protocol",
+      "formula": "T_heartbeat = 20s,  T_lease = 60s,  Margin = 4s => Zero Split-Brain",
+      "summaryPreview": "Mac 主殿与远端永昼哨所的 60 秒单调租约仲裁协议：解决合盖移动期间的消息双花脑裂与离线任务安全移交。",
+      "summaryParagraphs": [
+        "同一个即时通讯机器人长连接若在主力笔记本与云端 VPS 同时在线消费，会导致事件被随机分摊或重复回复。OLYMPUS 设计了轻量级主从租约状态机：Mac 开盖在线时每 20 秒经 SSH 本地转发隧道续期 60 秒独占租约，远端哨所立即挂起自己的事件消费者。",
+        "当笔记本合盖休眠超过 60 秒租约自然届满，远端哨所自动接管轻量文字问答与 0-Token 状态查询；凡涉及本机文件或控机的指令仅记入待移交队列，待 Mac 重新开盖夺回租约后同步为 pending_review（handoff_from='outpost'），未经用户在界面显式确认绝不自动执行。"
+      ],
+      "keyTakeaways": [
+        "支持一键安全解绑（unpair）与 90 秒冷却禁接管窗口，维护期间绝不意外抢锁。",
+        "出站投递表（outbox）设有条件唯一幂等键 idx_outbox_idempotency_key，网络抖动重试零重复推送。",
+        "所有时间窗口（如免打扰浑天钟与晨报）锚定恒定基准时区，不受本机开发时区切换干扰。"
+      ],
+      "truthFiles": [
+        { "name": "outpost-client.mjs", "path": "src/zeus/outpost-client.mjs" },
+        { "name": "outpost.mjs", "path": "outpost-la/outpost.mjs" }
+      ],
+      "marginalia": "未配置远端哨所时自动处于 standalone 本殿独立执政态，零网络轮询开销。",
+      "continuationPrompt": "请审阅 src/zeus/outpost-client.mjs 与 outpost-la/outpost.mjs 的租约状态迁移与离线队列合并协议。"
+    },
+    {
+      "key": "mem:demo_atomic_toml_adapter_sync",
+      "wing": "atelier",
+      "wingEn": "Atelier",
+      "wingZh": "工程造物",
+      "vault": "global_base",
+      "category": "developer_tooling",
+      "projectScope": "muse-memory-hub",
+      "date": "2026.12.10",
+      "platform": "codex",
+      "platformLabel": "Codex · CLI Adapters",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "Fail-Closed TOML Adapter Sync",
+      "formula": "validateTomlSyntax() -> backup(keep=3) -> write(.tmp.pid) -> rename -> verify",
+      "summaryPreview": "多 AI 客户端配置无损原子同步器：严格区分 ENOENT 与语法损坏，绝不覆盖用户手写配置。",
+      "summaryParagraphs": [
+        "跨 Gemini、Codex、Claude Code 与 ZCode 挂载统一 MCP 与生命周期钩子时，最危险的反模式是在解析用户现有配置文件抛出异常时直接当作空配置覆写——用户一个手误漏写的引号就会导致整份自定义配置灰飞烟灭。",
+        "适配器同步引擎手写了完整支持三引号多行字符串与嵌套表括号深度校验的 TOML/JSON 预检器：仅当文件确实不存在（ENOENT）时才初始化新文件；一旦检出语法错误立即返回 PARSE_ABORT_ERROR 原地中止。每次合法合并前滚动保留最近 3 份时间戳备份，落盘后再次回读磁盘做二次语法核验。"
+      ],
+      "keyTakeaways": [
+        "若用户机器未安装某一客户端 CLI（如未装 Claude Code），自动豁免且绝不反向创建空隐藏目录污染主目录。",
+        "单脚本同时兼容双端生命周期钩子入参与输出 JSON 契约。",
+        "支持只读 inspect 巡检模式，清晰展示四端挂载健康度。"
+      ],
+      "truthFiles": [
+        { "name": "env-teleport.mjs", "path": "src/hermes/env-teleport.mjs" }
+      ],
+      "marginalia": "非破坏性合并（Non-destructive Merge）是一切开发者工具赢得信任的底线。",
+      "continuationPrompt": "请核查多客户端配置文件合并时的备份轮转、原子替换与无 CLI 免建目录规则。"
+    },
+    {
+      "key": "mem:demo_neoclassical_token_system",
+      "wing": "core",
+      "wingEn": "Core",
+      "wingZh": "核心圣龛",
+      "vault": "global_base",
+      "category": "design_system",
+      "projectScope": "olympus-pantheon",
+      "date": "2026.12.07",
+      "platform": "gemini",
+      "platformLabel": "Gemini · Design System",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "D-01 Paros & N-03 Basalt Tokens",
+      "formula": "D-01 (#EAEEF3 × #9E9482) <-> N-03 (#11171E × #B5AFA2) · 0px Shift",
+      "summaryPreview": "新古典建筑石材双境设计令牌：拒绝高显存毛玻璃与同质化 SaaS 模板，实现昼夜 1:1 零像素位移。",
+      "summaryParagraphs": [
+        "OLYMPUS 采用「门外 WebGL2 360° 沉浸圆厅选殿 ↔ 门内 2D 正交高密度专业器物工作台」两段式空间叙事：门外提供仪式感与空间方位记忆，推门入殿后立即切换为信息层级克制、零眩晕透视变形的高效控制台。",
+        "设计令牌严格锁定 D-01 冷白帕罗斯雪花玉与 N-03 低饱和星夜玄武岩双色板，建筑石材倒角控制在 4px–8px，全局禁用高 GPU 开销的 SVG feTurbulence 噪点滤镜与大面积 backdrop-filter 毛玻璃，确保核显轻薄本亦可满帧稳定运行。"
+      ],
+      "keyTakeaways": [
+        "三座内殿各自拥有专属业务隐喻器物：ZEUS 浑天钟与金鹰星弧、HERMES 太平洋大圆罗经、MUSE 刚体胶囊圣瓮与双开素笺。",
+        "所有昼夜底图均按相同像素网格烘焙为高压缩 WebP 切片，切换主题时布局几何零跳动。",
+        "左上角自动注入 --oly-safe-traffic-pad 避让原生窗口控制按钮。"
+      ],
+      "truthFiles": [
+        { "name": "olympus-tokens.css", "path": "design-system/olympus-tokens.css" },
+        { "name": "styles.css", "path": "public/styles.css" }
+      ],
+      "marginalia": "真正耐看的个人工作台应当像精密黄铜星盘与石刻手稿，安静、清晰、克制。",
+      "continuationPrompt": "请审阅 design-system/olympus-tokens.css 的双境色彩令牌与显存友好样式规范。"
+    },
+    {
+      "key": "mem:demo_svd_condition_number_precond",
+      "wing": "academy",
+      "wingEn": "Academy",
+      "wingZh": "学术科研",
+      "vault": "work_research",
+      "category": "numerical_linear_algebra",
+      "projectScope": "math-foundations",
+      "date": "2026.11.12",
+      "platform": "gemini",
+      "platformLabel": "Gemini · Numerical Math",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "QR vs Normal Equations",
+      "formula": "κ_2(A^T A) = (κ_2(A))^2  =>  Prefer Householder QR / SVD over (A^T A)^{-1}",
+      "summaryPreview": "为何病态超定线性最小二乘切忌直接构造正规方程 A^T A：条件数平方恶化与 Householder QR 正交分解对比。",
+      "summaryParagraphs": [
+        "求解超定最小二乘 min ||Ax - b||_2 时，直接显式相乘构造正规方程 A^T A x = A^T b 虽然代码简短且可用 Cholesky 分解，但会将矩阵二范数条件数直接平方：若 κ_2(A) = 10^8，则 κ_2(A^T A) = 10^16，在 IEEE 754 双精度（约 16 位十进制精度）下低阶奇异方向信息会在矩阵乘法阶段直接被舍入噪声吞没。",
+        "改用 Householder 镜面反射正交变换做 QR 分解（保持范数与条件数严格不变 κ_2(R) = κ_2(A)），或在近秩亏几何问题（如 DLT 单应/三角化）中使用 SVD 截断极小奇异值，能多保留整整一半的浮点有效位数。"
+      ],
+      "keyTakeaways": [
+        "唯有在残差较大且 A 良态、同时具有极强块稀疏结构（如 BA 舒尔补配合对角阻尼 μI）时，构造正规海森矩阵才具工程性价比。",
+        "列主元 QR（Column-Pivoting QR）可在无需完整 SVD 开销下稳健识别数值秩。",
+        "做多项式拟合时优先使用切比雪夫正交多项式基替代单项式 Vandermonde 矩阵。"
+      ],
+      "truthFiles": [],
+      "marginalia": "写任何视觉几何求解器前的第一自检项：量纲是否已归一化？是否误把条件数平方了？",
+      "continuationPrompt": "请用具体 3×2 劳赫矩阵（Läuchli matrix）算例演示 IEEE 754 下 A^T A 丢失秩而 Householder QR 精确求解的过程。"
+    },
+    {
+      "key": "mem:demo_poisson_surface_octree",
+      "wing": "academy",
+      "wingEn": "Academy",
+      "wingZh": "学术科研",
+      "vault": "work_research",
+      "category": "geometry_processing",
+      "projectScope": "3d-vision-study",
+      "date": "2026.11.21",
+      "platform": "claude",
+      "platformLabel": "Claude · Geometry",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "Screened Poisson Reconstruction",
+      "formula": "min_χ ∫ ||∇χ - V||^2 dx + α Σ_p χ(p)^2  =>  Δχ = ∇·V",
+      "summaryPreview": "屏蔽泊松表面重建（Screened Poisson）的变分导数视角：从有向点云向量场散度到自适应八叉树多网格求解。",
+      "summaryParagraphs": [
+        "离散点云本身没有拓扑连接，若用局部 Delaunay 三角化极易受采样不均与测量噪声干扰。Kazhdan 泊松重建的核心洞察在于：物体内部指示函数 χ 的梯度在表面处恰好等于朝内的法向量场；因此从带法向点云构造平滑向量场 V 后，寻找梯度最逼近 V 的标量场等价于求解全局泊松偏微分方程 Δχ = ∇·V。",
+        "全局隐式求解天然具备对孔洞与高频噪声的水密平滑鲁棒性，而为了弥补经典泊松易使尖锐棱角过度圆滑的缺点，Screened Poisson 在能量泛函中加入采样点处的零值筛分惩罚项 α Σ χ(p)^2，在自适应八叉树 B 样条有限元基上以线性复杂度还原锐利细节。"
+      ],
+      "keyTakeaways": [
+        "点云法向朝向一致性（全局内外定向）是泊松重建的前置命门，反向法向会直接制造局部气泡伪表面。",
+        "非封闭扫描场景提取等值面后，需结合八叉树局部采样密度阈值裁剪低置信度外推大包壳。",
+        "与神经 SDF 的本质相通：二者均通过空间微分算子耦合位置约束与法向向量场。"
+      ],
+      "truthFiles": [],
+      "marginalia": "经典微分几何离散化与现代神经隐式表面在变分能量形式上殊途同归。",
+      "continuationPrompt": "请对比 Screened Poisson 八叉树有限元表示与多分辨率哈希神经 SDF 在稀疏视角补全上的优劣边界。"
+    },
+    {
+      "key": "mem:demo_quiescent_async_subagent_guard",
+      "wing": "atelier",
+      "wingEn": "Atelier",
+      "wingZh": "工程造物",
+      "vault": "work_research",
+      "category": "agent_runtime",
+      "projectScope": "muse-memory-hub",
+      "date": "2026.12.15",
+      "platform": "gemini",
+      "platformLabel": "Gemini · Runtime Guard",
+      "isStarred": false,
+      "privacyLock": 0,
+      "spineLabel": "True Quiescent Idle Guard",
+      "formula": "Quiescent <=> PendingTasks == 0 && AliveRunningSubagents == 0 && Undelivered == 0",
+      "summaryPreview": "识别异步子代理与后台长命令挂起假空闲态，防止多代理编排回合中途被 Stop 钩子抢跑切断。",
+      "summaryParagraphs": [
+        "在支持异步子代理并行派发（invoke_subagent）与后台任务通知唤醒的现代 Agent 宿主中，主会话发出异步调用后会短暂进入 RUN_STATE_IDLE 等待回调。若自动接力钩子仅凭单次 Stop 事件就判定回合终结并派发新窗口，就会漏记子代理归来后的汇总收尾轮次。",
+        "True Quiescent Idle Guard 构建了耗时 < 2 ms 的本地同步探针：联合核查未决后台任务终态（自动豁免 IsDaemon:true 常驻服务）、未投递高优消息队列、900ms 唤醒过渡时间窗以及活跃子代理运行态；未达真静默时无损退回租约并由单实例守望器等待连续两次静默确认后再执行合卷。"
+      ],
+      "keyTakeaways": [
+        "精准区分后台命令中途超时提醒（still running）与真正退出终态回执。",
+        "99% 极限水位保底派生新窗时诚实标记旧窗不可删（canSafelyDeleteOld = false），绝不误导用户。",
+        "4+1 道持久化安全门禁串行校验通过前，绝不改写源会话标题。"
+      ],
+      "truthFiles": [],
+      "marginalia": "多代理协作时代的生命周期钩子，必须按分布式异步事件流而非同步问答回合来建模。",
+      "continuationPrompt": "请说明异步多代理编排下如何区分“等待子代理唤醒的假空闲”与“回合真正落幕的真静默”。"
+    },
+    {
+      "key": "mem:demo_sanctuary_deep_work_rhythm",
+      "wing": "sanctuary",
+      "wingEn": "Sanctuary",
+      "wingZh": "私密心绪",
+      "vault": "personal_inner",
+      "category": "reflection_demo",
+      "projectScope": "sandbox-demo",
+      "date": "2026.12.10",
+      "platform": "gemini",
+      "platformLabel": "Sanctuary · Demo Capsule",
+      "isStarred": false,
+      "privacyLock": 1,
+      "spineLabel": "Deep Work & Craftsmanship",
+      "formula": "Sanctuary Vault · Monotonic Privacy Lock (privacy_lock = 1)",
+      "summaryPreview": "【公开沙盘示例 · 私密圣所隔离演示】长周期研究与系统造物的心流节律：每天保留整块无通知深度思考窗口。",
+      "summaryParagraphs": [
+        "这是一枚专门内置于公开版沙盘的虚构「私密圣龛（SANCTUARY）」演示胶囊，用于直观验证单窗短期解锁令牌（X-Muse-Window-Token）与单调隐私锁机制：未点击顶栏锁扣唤醒前，该条目在 /api/muse/catalog 与 /api/muse/dashboard 中完全隐身且不计入公开总数（零计数侧信道）。",
+        "关于深度造物节律的虚构手记：真正复杂的几何推导与底层系统排障需要连续 3 小时以上不被碎片消息切碎的心流块。让基础设施安静守在后台（无事不扰，有警必达），把注意力完整留给纸笔推导与核心架构决策。"
+      ],
+      "keyTakeaways": [
+        "桌面端解锁仅对当前浏览窗口签发 15 分钟内存能力令牌，切换分龛或退回圆厅即刻擦除 DOM 并吊销令牌。",
+        "后台正在运行的任何代码/科研 AI 会话（work_code_research）在数据库层依然严格物理屏蔽此舱。",
+        "单调隐私锁（0 -> 1）：一旦归入私密圣龛，任何 API 请求均不可将其降级移出至公开分龛。"
+      ],
+      "truthFiles": [],
+      "marginalia": "你可以再次点击顶栏「私密心绪」右侧锁扣，验证即时重新锁闭与客户端缓存擦除效果。",
+      "continuationPrompt": "[Sanctuary Demo Capsule] 演示单窗短暂阅览解锁与单调隐私锁保护边界。"
+    },
+    {
+      "key": "mem:demo_sanctuary_taste_minimalism",
+      "wing": "sanctuary",
+      "wingEn": "Sanctuary",
+      "wingZh": "私密心绪",
+      "vault": "personal_inner",
+      "category": "reflection_demo",
+      "projectScope": "sandbox-demo",
+      "date": "2026.12.14",
+      "platform": "claude",
+      "platformLabel": "Sanctuary · Demo Capsule",
+      "isStarred": false,
+      "privacyLock": 1,
+      "spineLabel": "On Engineering Taste",
+      "formula": "Simplicity = Hard Invariants - Accidental Complexity",
+      "summaryPreview": "【公开沙盘示例 · 私密圣所隔离演示】工程审美随笔：克制堆砌依赖的冲动，为每一个字节与每一条边界负责。",
+      "summaryParagraphs": [
+        "第二枚公开沙盘虚构私密胶囊：在大模型可以一分钟生成上千行胶水代码的时代，把系统做大很容易，把系统做小、做准、做到每一条异常分支都有确定性回退却依然极其稀缺。",
+        "保持数学训练带来的诚实习惯：区分被严格证明的不变量、经测试覆盖的经验事实与尚未验证的假设；不靠炫技词藻包装未知项，用干净的边界与可复现的实测数据说话。"
+      ],
+      "keyTakeaways": [
+        "少即是多：0 外部 NPM 依赖、48 MB 堆预算与 0% 静止 CPU 是对偶然复杂度的主动裁剪。",
+        "每一次线上或测试事故都不止于打补丁，而要沉淀为不可绕过的架构不变量与回归断言。"
+      ],
+      "truthFiles": [],
+      "marginalia": "公开版虚构示例手札，不含任何真实个人隐私数据。",
+      "continuationPrompt": "[Sanctuary Demo Capsule] 演示私密分龛六层书阁与素笺批注交互。"
+    }
+  ]
+}

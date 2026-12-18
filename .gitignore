@@ -1,0 +1,30 @@
+# Local runtime state, SQLite databases, and vault encryption keys
+data/
+!data/.gitkeep
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.vault.key
+
+# Local unversioned secrets & personal presets
+.env
+.env.local
+config/*.local.json
+data/hermes/presets.local.json
+
+# Build outputs & binaries (never commit compiled bundles, GPL binaries, or GeoIP data)
+dist/
+runtime/
+Olympus.app/
+OlympusHerald.app/
+native/hermes-c-guard/build/
+*.mmdb
+*.dat
+*.ttc
+
+# macOS & editor artifacts
+.DS_Store
+Icon?
+.vscode/
+.idea/
+node_modules/
