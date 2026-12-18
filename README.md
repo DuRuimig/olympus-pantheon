@@ -9,6 +9,12 @@
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22.5%20ESM-3C5A78.svg)](./package.json)
 [![macOS Native](https://img.shields.io/badge/macOS-Swift%20Cocoa%20%2B%20C11-11171E.svg)](./native/build.sh)
 
+| WebGL2 Conformal Panini 360° Rotunda (`D-01`) | III · MUSE Rigid-Body Memory Urn & Bilingual Notes |
+| :---: | :---: |
+| ![Olympus Rotunda](./docs/screenshots/olympus-rotunda-day.png) | ![MUSE Sanctum Urn](./docs/screenshots/olympus-muse-urn.png) |
+| **I · ZEUS Sovereign Console & Aegis L3 Shield** | **II · HERMES Zero-Privilege Routing Sandbox** |
+| ![ZEUS Sanctum](./docs/screenshots/olympus-zeus-sanctum.png) | ![HERMES Sandbox](./docs/screenshots/olympus-hermes-sandbox.png) |
+
 ---
 
 ## 1. Architectural Thesis: Why Build OLYMPUS?
