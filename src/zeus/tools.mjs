@@ -602,7 +602,7 @@ export const ZEUS_OPENAI_TOOLS = [
     type: "function",
     function: {
       name: "query_muse_memories",
-      description: "检索 III · MUSE 记忆典藏中的通用与科研工程记忆（自动物理隔离私密心绪舱）。",
+      description: "检索 III · MUSE 记忆典藏中的通用与科研工程记忆（按访问规则筛选）。",
       parameters: {
         type: "object",
         properties: {

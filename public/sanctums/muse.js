@@ -2,8 +2,8 @@
  * III · MUSE — V6 缪斯记忆内殿 (Dual-View Museum Sanctuary: Apothecary Capsule Jar × 6-Tier Bookcase)
  * Modular Sanctum ES Module per OLYMPUS_SANCTUM_QUICKREF.md:
  * - Persistent Retina 2x Canvas stage (zero DOM teardown flicker)
- * - 520+ cross-platform memories (Gemini, Codex, ZCode, Claude + Long-term Rules)
- * - Strictly isolated SANCTUARY lock, live Marginalia persistence, and 100% Verbatim Lossless Relay
+ * - Cross-platform memory views with synthetic records in the public preview
+ * - Access rules, notes, and handoffs for extracted messages
  */
 
 import { MusePhysicalStage, renderUnscrewedCornerCapsule } from "./muse-renderer.js";
@@ -909,21 +909,21 @@ async function handleToggleStar() {
 
 function formatRelayMetricsLabel(relay = {}) {
   const matchPct =
-    relay?.verbatimTurnMatchPct != null ? Number(relay.verbatimTurnMatchPct) : 100;
-  const matchLabel = `非凭据原话 ${matchPct}% 校验落盘`;
+    relay?.verbatimTurnMatchPct != null ? Number(relay.verbatimTurnMatchPct) : NaN;
+  const matchLabel = Number.isFinite(matchPct) ? `脱敏消息摘要匹配率 ${matchPct}%` : "摘要匹配率未提供";
   if (
     relay?.estimatedContextReductionPct != null &&
     Number.isFinite(Number(relay.estimatedContextReductionPct))
   ) {
     const pct = Math.round(Number(relay.estimatedContextReductionPct) * 10) / 10;
-    return `估算缩减 ${pct}% 上下文，${matchLabel}`;
+    return `相对峰值估算减少 ${pct}%（非计费），${matchLabel}`;
   }
   const archiveBytes = Number(relay?.archiveBytes || 0);
   if (archiveBytes > 0) {
     const kb = Math.max(0.1, Math.round((archiveBytes / 1024) * 10) / 10);
-    return `原话卷轴已校验落盘 (${kb} KB)`;
+    return `接力文件 (${kb} KB)`;
   }
-  return `原话卷轴已校验落盘（${matchLabel}）`;
+  return `接力文件（${matchLabel}）`;
 }
 
 async function tryBrowserClipboardWrite(text) {
@@ -943,7 +943,7 @@ async function handleResumeRelay() {
 
   try {
     if (item.conversationId) {
-      showToast("正在自动新建并初始化 100% 原话无损继承会话…");
+      showToast("正在自动新建并初始化 接力会话…");
       const resp = await museFetch("/api/muse/spawn-relay", {
         method: "POST",
         body: JSON.stringify({ conversationId: item.conversationId }),
@@ -955,7 +955,7 @@ async function handleResumeRelay() {
         if (!state.container?.querySelector("#muse-marginalia-input")) {
           renderRightDesk();
         }
-        const metricInfo = data.relay ? formatRelayMetricsLabel(data.relay) : "旧会话可随时安全删除";
+        const metricInfo = data.relay ? formatRelayMetricsLabel(data.relay) : "请保留原会话并核对资料";
         showToast(`✦ 已自动新建继承会话《${data.childTitle}》（${metricInfo}）`);
         return;
       }
@@ -1128,7 +1128,7 @@ function updateArchitraveUI() {
     pop.hidden = !state.guardOpen;
     if (state.guardOpen) {
       const boot = state.ctx?.getBootstrap?.();
-      const hestiaMb = boot?.hestia ? `${boot.hestia.totalSilentMb} / ${boot.hestia.silentBudgetMb} MB` : "< 55 MB";
+      const hestiaMb = boot?.hestia ? `${boot.hestia.totalSilentMb} / ${boot.hestia.silentBudgetMb} MB` : "未测";
       pop.innerHTML = `
         <div class="muse-pop-title">
           <span>缪斯内殿守卫与内存预算</span>
@@ -1333,7 +1333,7 @@ function renderRightDesk() {
                 </button>
                 <button type="button" class="muse-micro-seal" id="muse-new-note-btn">+ 手札</button>
               </div>
-              <button type="button" class="muse-folio-resume-pill" id="muse-resume-btn" title="复制无损续聊与引用指令">
+              <button type="button" class="muse-folio-resume-pill" id="muse-resume-btn" title="复制续聊与引用指令">
                 ✦ Resume
               </button>
             </footer>

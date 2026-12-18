@@ -2,10 +2,10 @@
   "name": "olympus-pantheon",
   "version": "2.0.0",
   "license": "MIT",
-  "description": "OLYMPUS Pantheon Shell — Sub-41 MB Native macOS AI Sovereign Workstation, WebGL2 Panini Rotunda, Zero-Dependency Control Bus & C11 Network Broker",
+  "description": "A macOS workbench for AI agent tasks, network configuration previews and local memory browsing, built with Swift, WebGL2, Node.js and C11.",
   "type": "module",
   "engines": {
-    "node": ">=22.5.0"
+    "node": "^22.13.0 || >=23.4.0"
   },
   "scripts": {
     "start": "node --no-warnings --expose-gc --max-old-space-size=48 src/bus.mjs",

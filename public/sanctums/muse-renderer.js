@@ -857,7 +857,7 @@ export class MusePhysicalStage {
     this._pendingMove = null;
     this.activeVisible = true;
 
-    // Interactive 3D Cylindrical Rigid-Body Physics State (x, y, z in [0,1]; auto-sleeps to 0% CPU when settled!)
+    // Interactive 3D Cylindrical Rigid-Body Physics State (x, y, z in [0,1]; pauses animation when settled)
     this.physRaf = null;
     this.lastPhysTime = 0;
     this.calmFrames = 0;

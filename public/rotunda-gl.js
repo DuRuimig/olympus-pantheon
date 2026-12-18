@@ -1,11 +1,11 @@
 /**
- * OLYMPUS · 万神总殿 — WebGL2 120fps Continuous 360° Cylindrical Pantheon Engine (v2.2)
+ * OLYMPUS · 万神总殿 — WebGL2 Continuous 360° Cylindrical Pantheon Engine (v2.2)
  *
  * Optimizations:
  * - Zero HTML hitbox overlay: uDoorHover + uHoverBay drive organic 3D light-slit & crest gleam on hover
  * - Coaxial door-slit -> floor reflection alignment (zero horizontal threshold seam at v=567)
  * - Refined inlaid 1px electrum / champagne-silver standby panel borders & recessed handles
- * - preserveDrawingBuffer: false for half Metal memory bandwidth at 120fps
+ * - preserveDrawingBuffer: false to allow discarding the drawing buffer
  */
 
 const VERT_SRC = `#version 300 es

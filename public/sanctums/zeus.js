@@ -1,7 +1,7 @@
 /**
  * I · ZEUS — 宙斯雷霆统帅内殿 (V5 Museum Quiet-Luxury True-Craft Client)
  * 1:1 faithful port of V2 Throne / V3 Aquila & Chronos / V4 Aegis visual craftsmanship
- * while preserving 100% of real-time backend APIs, SSE stream, Feishu dual-end sync,
+ * with interfaces for real-time backend APIs, SSE stream, Feishu dual-end sync,
  * macOS native notification banners, drag controls, and AES-256-GCM vault drawers.
  *
  * Exports mountSanctum(container, ctx) & unmountSanctum()
@@ -153,7 +153,7 @@ function sanitizeIntelNote(note, source) {
 function sanitizeDisplayProse(text) {
   // Never dump opaque CLI app token IDs into calligraphic prose
   return String(text || "")
-    .replace(/（cli_[a-z0-9_]+\s*·\s*[^）]+）/gi, "与外部工作区物理隔离已就绪")
+    .replace(/（cli_[a-z0-9_]+\s*·\s*[^）]+）/gi, "已隐藏工作区标识")
     .replace(/cli_[a-z0-9_]+/gi, "个人飞书专线");
 }
 
@@ -1335,7 +1335,7 @@ function renderAegisWing(snap, pendingWarrants, isNight) {
         sapSlot,
         "zs-alcove-model--sub",
         "var(--zs-ink-faint)",
-        "受命本机沙盒代码修缮、脚本核验与归档<br/>完结即敛 · 常驻内存占用 0 MB",
+        "受命本机沙盒代码修缮、脚本核验与归档<br/>任务按需启动",
         false
       ),
     ].join("");

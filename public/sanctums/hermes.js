@@ -511,7 +511,7 @@ function renderAtlasWing() {
     if (isMain) {
       const tzOk = engine.tenDimMain?.items?.[2]?.ok;
       const statusLine = tzOk
-        ? `${slot.tzLabel || "当地时区"} & Locale 已对齐 · 同国 DoH 零泄漏`
+        ? `${slot.tzLabel || "当地时区"} & Locale 已对齐 · DoH 配置预览`
         : `路由已锁死 · 点下方「一键移居当地」同步时区语言`;
       htmlCards.push(`
         <div class="hm-map-pin-card hm-main-city-slip" style="${offStyle}">
@@ -1160,12 +1160,12 @@ function renderOracleWing() {
   const listEl = mountContainer.querySelector("#hm-probe-list");
   if (listEl) {
     const hs = report?.handshakes || (reg === "us2" ? [{ title: "美西备用 · 独立探针 :17905", detail: "点击窥衡重验获取实测结果", badge: "待核验" }] : [
-      { title: "1. Claude 主站 TLS 真实握手 (claude.ai/cdn-cgi/trace)", detail: "点击下方「窥衡重验」立即发起实时 TLS 握手", badge: slot.latencyMs ? `${slot.latencyMs} ms · 就绪` : "待实测", ok: true },
-      { title: "2. Cloudflare 全局 / Stripe / Turnstile 同源唯一 IP 核验", detail: "核验 Cloudflare (1.1.1.1)、人机验证与支付出口与主站 100% 同 IP", badge: "全域同源", ok: true },
-      { title: "3. 递归 DNS 出口归属地校验 (edns.ip-api.com)", detail: `远程加密 DoH 强制绑定 #EXIT-${reg.toUpperCase()} 同路出站`, badge: `${reg.toUpperCase()} 同国`, ok: true },
-      { title: "4. IPv6 与 QUIC (UDP 443) 旁路泄漏压力测试", detail: "运营商原生 IPv6、STUN 与 HTTP/3 UDP 已被顶层 REJECT 熔断", badge: "零旁路 · 已阻断", ok: true },
-      { title: "5. 多路分流物理隔离核验 (主家宽全域统御 / 4K 视频省流)", detail: "全海外网页与 Cloudflare 同归主家宽，仅 4K 视频流独立省流", badge: "物理隔离", ok: true },
-      { title: "6. 大陆物理网卡直连测试 (myip.ipip.net)", detail: "国内学术与办公白名单直走本机 en0 物理网卡", badge: "en0 直连", ok: true },
+      { title: "1. 站点连接", detail: "预览示例，不代表实测结果", badge: "待核验" },
+      { title: "2. 出口一致性", detail: "预览示例，不代表实测结果", badge: "待核验" },
+      { title: "3. DNS 配置", detail: "预览示例，不代表实测结果", badge: "待核验" },
+      { title: "4. 网络策略", detail: "预览示例，不代表实测结果", badge: "待核验" },
+      { title: "5. 分流规则", detail: "预览示例，不代表实测结果", badge: "待核验" },
+      { title: "6. 本地连接", detail: "预览示例，不代表实测结果", badge: "待核验" },
     ]);
     listEl.innerHTML = hs.map((h) => `
       <div class="hm-probe-row" title="${esc(h.detail)}">

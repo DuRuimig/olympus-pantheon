@@ -317,7 +317,7 @@ async function handleDemoMuseRequest(req, urlObj) {
       deity: "muse",
       mode: "demo_sandbox",
       demoMode: true,
-      title: "III · MUSE — 缪斯四舱记忆与无损接力内殿",
+      title: "III · MUSE — 缪斯四舱记忆与会话接力内殿",
       status: "sanctum_active",
       hubRootPresent: false,
       sanctuaryLocked: !callerAllowInner,
@@ -674,7 +674,7 @@ export async function handleDeityRequest(req, urlObj) {
     const guards = inspectGuardStatus();
     return {
       deity: "muse",
-      title: "III · MUSE — 缪斯四舱记忆与无损接力内殿",
+      title: "III · MUSE — 缪斯四舱记忆与会话接力内殿",
       status: "sanctum_active",
       hubRootPresent: fs.existsSync(MEMORY_HUB_ROOT),
       sanctuaryLocked: !callerAllowInner,
@@ -685,7 +685,7 @@ export async function handleDeityRequest(req, urlObj) {
         "raw_archive（四端历史冷归档）",
       ],
       guards,
-      notes: "已激活四舱会话级屏蔽闸、单窗短暂解锁令牌、PreToolUse 原始日志防爆拦截与 100% 原话无损接力锻造台。",
+      notes: "已激活四舱会话级屏蔽闸、单窗短暂解锁令牌、PreToolUse 原始日志防爆拦截与 脱敏消息接力。",
       updatedAt: new Date().toISOString(),
     };
   }

@@ -4,7 +4,7 @@ import { MUSE_HUB_ROOT, OLYMPUS_ROOT } from "./config-paths.mjs";
 
 /**
  * OLYMPUS SUITE — Canonical 8-Door 360° Circular Pantheon Registry (45° per bay)
- * Aligned 100% with OLYMPUS_DESIGN_BIBLE.md §六.1 & OLYMPUS_MASTER_HANDOFF.md §一.2
+ * Aligned with OLYMPUS_DESIGN_BIBLE.md §六.1 & OLYMPUS_MASTER_HANDOFF.md §一.2
  */
 export const PANTHEON_DEITIES = [
   {
@@ -23,11 +23,11 @@ export const PANTHEON_DEITIES = [
     phaseTag: "首批核心 · 底座就绪",
     assetPath: "./src/zeus",
     summary:
-      "内建 < 3 MB 原生感知心跳与单条飞书出站长连接，支持 Mac 本机与鸿蒙飞书双端控机；绑定独立专属 AI 会员按需瞬启、说完即退，后台零大模型常驻。",
+      "展示本地事件、消息通道和按需调用命令行工具的交互流程。公开预览使用模拟状态。",
     pillars: [
-      { label: "自主节律心跳", detail: "事件神经 + 免打扰控频合并阀", metric: "< 3 MB RSS" },
-      { label: "双端统御通道", detail: "Mac 原生接口 × 飞书出站 WebSocket", metric: "0 公网暴露" },
-      { label: "独立大脑引擎", detail: "专属 CLI 按需瞬启 · 完事即退", metric: "待机 0 进程" },
+      { label: "自主节律心跳", detail: "事件神经 + 免打扰控频合并阀", metric: "事件合并" },
+      { label: "双端统御通道", detail: "Mac 原生接口 × 飞书出站 WebSocket", metric: "出站连接" },
+      { label: "独立大脑引擎", detail: "专属 CLI 按需瞬启 · 完事即退", metric: "按需调用" },
       { label: "跨神号令总线", detail: "直调 HERMES / MUSE / ARTEMIS 接口", metric: "高危弹卡放行" },
     ],
   },
@@ -39,7 +39,7 @@ export const PANTHEON_DEITIES = [
     latin: "II · HERMES",
     nameZh: "赫尔墨斯",
     sanctumTitle: "II · HERMES — 赫尔墨斯跨界移居内殿",
-    domainZh: "跨界路由与当地数字身份伪装网关",
+    domainZh: "路由配置与状态预览",
     defaultLifecycle: "active",
     sliceKey: "hermes",
     crestId: "hermes",
@@ -47,12 +47,12 @@ export const PANTHEON_DEITIES = [
     phaseTag: "核心已点亮 · 大圆罗经与浑天星盘",
     assetPath: "./src/hermes",
     summary:
-      "一键全量移居美/台/日真实居民环境（六步原子时序 + 防封二次确认），无框大圆罗经分流、严格单出口熔断、同国加密 DoH、纯净 Chrome 专舱与五重浑天星盘六路真握手验真。",
+      "预览地区、路由配置与连接状态。公开沙盘中的演示数据不代表实际网络检测结果。",
     pillars: [
-      { label: "六步原子移居", detail: "断流 → 单出口 DoH → 语言/时区/防漏同步", metric: "US / TW / JP" },
-      { label: "无框大圆罗经", detail: "太平洋子午测地分流 · 静态家宽单出口死锁", metric: ":17897 全机接管" },
-      { label: "纯净浏览器专舱", detail: "独立 Profile + host-resolver 物理防绕过", metric: "0 国内特征" },
-      { label: "浑天星盘验真", detail: "十维护盾 × 四口探针 × 六路防分裂握手", metric: "双源家宽鉴定" },
+      { label: "地区配置", detail: "预览地区选项", metric: "示例" },
+      { label: "路由视图", detail: "配置状态展示", metric: "示例" },
+      { label: "浏览器配置", detail: "配置档案预览", metric: "示例" },
+      { label: "检测面板", detail: "检查项说明", metric: "示例" },
     ],
   },
   {
@@ -62,21 +62,21 @@ export const PANTHEON_DEITIES = [
     numeral: "III",
     latin: "III · MUSE",
     nameZh: "缪斯",
-    sanctumTitle: "III · MUSE — 缪斯四舱记忆与无损接力内殿",
-    domainZh: "四舱物理隔离记忆馆与无损原话续聊中枢",
+    sanctumTitle: "III · MUSE — 缪斯四舱记忆与会话接力内殿",
+    domainZh: "分区记忆与会话接力",
     defaultLifecycle: "active",
     sliceKey: "muse",
     crestId: "muse",
     crestTitle: "九星古典竖琴 · 对称水镜波纹弧",
-    phaseTag: "核心已点亮 · 四舱与无损接力",
+    phaseTag: "核心已点亮 · 四舱与会话接力",
     assetPath: "../muse-memory-hub",
     summary:
-      "统管通用、科研、私密心绪与冷归档四舱物理隔离，内建会话「净对话 vs 施工废料」分光解剖与 100% 原话无损接力卷轴锻造台，彻底解决跨窗失忆与上下文爆满。",
+      "按类别和访问规则筛选记忆，展示会话提取、消息脱敏与接力文件校验。",
     pillars: [
-      { label: "四舱会话屏蔽闸", detail: "工程会话物理隔离私密圣所 · 消除 AGENTS.md 三重重注", metric: "4 Vaults" },
-      { label: "原话无损接力台", detail: "剥离 95%+ 废代码与废图 · 100% 保留用户全部原话", metric: "0 压缩幻觉" },
+      { label: "分区访问", detail: "同一数据库内按类别和项目范围筛选", metric: "4 Vaults" },
+      { label: "会话接力", detail: "校验提取并脱敏后的用户消息", metric: "SHA-256" },
       { label: "原生双钩防爆闸", detail: "拦截全量读旧日志 · 55% 静默落盘 / 70% 换窗预警", metric: "PreToolUse" },
-      { label: "桌宠轻量化退役", detail: "按需推门检阅并一键退役旧常驻桌宠悬浮窗", metric: "0 常驻 WebKit" },
+      { label: "桌宠轻量化退役", detail: "按需推门检阅并一键退役旧常驻桌宠悬浮窗", metric: "按需界面" },
     ],
   },
   {

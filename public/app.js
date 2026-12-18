@@ -823,7 +823,7 @@ async function loadDeityLazyPack(deity) {
       cells.push({ k: "飞书长连接内存配额", v: data.feishuWsAllocatedMb });
     }
     if (data.vaults) {
-      cells.push({ k: "物理隔离分舱数", v: `${data.vaults.length} 舱独立管控` });
+      cells.push({ k: "记忆分区数", v: `${data.vaults.length} 舱独立管控` });
     }
     if (data.sentinelMode) {
       cells.push({ k: "监控算力驻留点", v: "海外 VPS (本机 0 爬虫)" });
@@ -853,7 +853,7 @@ function renderHestiaPanel() {
     : `${clock.systemLabel} (${clock.systemTz})`;
 
   const cells = [
-    { k: "Hestia 守护进程物理内存", v: `${hestia.daemonRssMb} MB (纯 Cocoa · 0 WebKit)` },
+    { k: "Hestia 守护进程物理内存", v: `${hestia.daemonRssMb} MB (守护进程)` },
     { k: "OlympusBus 控制总线内存", v: `${hestia.busRssMb} MB (0 node_modules)` },
     { k: "后台静默合计占用", v: `${hestia.totalSilentMb} MB / 上限 ${hestia.silentBudgetMb} MB` },
     { k: "已懒加载神明业务包", v: hestia.loadedDeityPacks.length ? hestia.loadedDeityPacks.join(", ") : "0 (按需挂载)" },
